@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2a5b">
+<title>PROLUX – TECHNITOP</title>
+<link rel="manifest" href="manifest.json">
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/html2canvas.min.js"></script>
+<style>
+:root{--b:#0866FF;--d:#0b2a5b;--bg:#eef2f8;--t:#1c2b39;--m:#52627a;--c:#fff;--br:#d5deed;--s:#dfe8f7;--h:#0b2a5b;--ti:#0b2a5b}
+[data-theme=dark]{--bg:#0d1626;--t:#e8eef8;--m:#9db0cf;--c:#12213a;--br:#22345a;--s:#1b2d4e;--h:#111f38;--ti:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t);transition:background .2s,color .2s}
+header{background:var(--h);border-bottom:1px solid var(--br);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0 0 0 6px;letter-spacing:.5px}
+header .actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:15px;cursor:pointer;font-family:inherit;transition:filter .15s}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+button.s,.btn.s{background:var(--s);color:var(--ti)}
+button.danger{background:#c0392b}
+button.ok{background:#1e8449}
+button.warn{background:#e67e22}
+button.sm{padding:6px 10px;font-size:13px}
+button:disabled{opacity:.55;cursor:not-allowed}
+nav{padding:10px 16px;font-size:14px;color:var(--m);min-height:20px}
+nav a{color:var(--b);cursor:pointer;text-decoration:underline}
+main{padding:8px 16px 40px;max-width:1200px;margin:auto}
+h2,h3{color:var(--ti);margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--c);border-radius:10px;padding:14px;border:1px solid var(--br)}
+.proj{background:var(--b);min-height:84px;text-align:left;font-weight:600;font-size:17px;line-height:1.3;color:#fff}
+.proj small{font-weight:400;opacity:.9}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--br);border-radius:8px;font-size:15px;font-family:inherit;background:var(--c);color:var(--t)}
+label{font-size:13px;color:var(--m)}
+input[type=radio],input[type=checkbox]{width:auto;margin-right:8px;cursor:pointer}
+label:has(input[type=radio]),label:has(input[type=checkbox]){cursor:pointer;display:flex;align-items:center;padding:8px 12px;border:1px solid var(--br);border-radius:8px;background:var(--c);transition:all .15s;font-size:14px;color:var(--t)}
+label:has(input[type=radio]):hover,label:has(input[type=checkbox]):hover{border-color:var(--b);background:var(--s)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 12px}
+.tw{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--c);color:var(--t);border-radius:10px;overflow:hidden;min-width:640px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--br);text-align:left;font-size:14px}
+th{background:var(--s);color:var(--ti)}
+.tg{padding:2px 8px;border-radius:10px;background:var(--s);color:var(--ti);font-size:12px;white-space:nowrap}
+.tg.ok{background:#d6f3df;color:#14602b}.tg.ko{background:#fde0e0;color:#8a1c1c}.tg.warn{background:#fff0c2;color:#7a5a00}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1e88e5,#0b57d0);display:grid;place-items:center;font-weight:800;font-size:20px}
+header small{display:block;font-size:10px;letter-spacing:1.5px;color:#9db0cf;font-weight:400}
+.chip{border:1px solid var(--br);border-radius:20px;padding:9px 14px;font-size:14px;color:var(--m);background:var(--s);cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;margin:30px auto}
+@media(max-width:480px){.tiles{gap:10px}.tile{padding:16px}.tile b{font-size:15px}.tile small{font-size:12px}}
+.tile{background:var(--c);border:1px solid var(--br);border-radius:18px;padding:28px;text-align:left;color:var(--t);box-shadow:0 8px 24px #0003}
+.tile i{font-style:normal;font-size:26px;color:#4a9cff}
+.tile b{display:block;font-size:20px;margin:14px 0 6px;text-transform:uppercase;color:var(--ti)}
+.tile small{color:var(--m);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.searchwrap{position:relative;max-width:420px;margin-top:14px}
+.searchwrap input{margin:0;padding-right:38px}
+.searchwrap .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;color:var(--m);padding:6px 10px;font-size:16px}
+.empty{color:var(--m);font-style:italic}
+.calc-result{background:var(--s);border-left:4px solid var(--b);padding:14px;border-radius:8px;margin:14px 0}
+.calc-result b{font-size:20px;color:var(--ti)}
+.alert-insuf{background:#fde0e0;border-left:4px solid #c0392b;padding:12px;border-radius:8px;margin:10px 0;color:#8a1c1c}
+.alert-suf{background:#d6f3df;border-left:4px solid #1e8449;padding:12px;border-radius:8px;margin:10px 0;color:#14602b}
+.alert-bc{background:#fff0c2;border-left:4px solid #e67e22;padding:12px;border-radius:8px;margin:10px 0;color:#7a5a00}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.kpi .card{text-align:center}
+.kpi .num{font-size:26px;font-weight:700;color:var(--ti);display:block;margin-top:6px}
+.kpi .lbl{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.5px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--br);margin:14px 0;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--m);border-radius:8px 8px 0 0;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--b);border-bottom-color:var(--b);font-weight:600}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px;align-items:end}
+.badge-valid{background:#1e8449;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600}
+.badge-pending{background:#e67e22;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600}
+.help{background:var(--s);border-left:4px solid var(--b);padding:10px 14px;border-radius:6px;font-size:13px;margin:10px 0}
+.doc-header{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:2px solid #0b2a5b;padding:14px;border-radius:8px;margin-bottom:14px;background:#fff;color:#000}
+.doc-header .bloc{border:1px solid #0b2a5b;padding:10px;border-radius:6px;min-height:100px}
+.doc-header .bloc h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.doc-header .bloc .nom{font-weight:700;font-size:15px;margin-bottom:4px}
+.doc-header .bloc .ligne{font-size:12px;color:#333;line-height:1.5}
+.doc-header .bloc .logo-doc{width:36px;height:36px;border-radius:8px;display:inline-grid;place-items:center;font-weight:800;color:#fff;font-size:16px;margin-right:8px;vertical-align:middle}
+.doc-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:2px solid #0b2a5b;padding-bottom:8px;margin:14px 0}
+.doc-title{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1px;flex:1}
+.doc-meta{display:flex;justify-content:space-between;font-size:13px;color:#333;margin:8px 0 16px;flex-wrap:wrap;gap:8px}
+.doc-footer{margin-top:20px;padding-top:10px;border-top:2px solid #0b2a5b;font-size:12px;color:#333;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.doc-sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;page-break-inside:avoid}
+.sign-block{border:1px solid #0b2a5b;border-radius:6px;padding:8px;background:#fff;color:#000;min-height:100px;page-break-inside:avoid}
+.sign-block .label{font-size:11px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.sign-block .name{font-weight:700}
+.sign-block .role{font-size:11px;color:#666}
+.sign-block .photo{max-height:60px;max-width:80px;border-radius:4px;display:block;margin:4px 0}
+.chart-box{background:#fff;border:1px solid #0b2a5b;border-radius:8px;padding:12px;margin:14px 0;page-break-inside:avoid}
+.chart-box h4{margin:0 0 8px;font-size:14px}
+.chart-legend{display:flex;gap:14px;font-size:12px;color:#333;margin-top:6px;flex-wrap:wrap}
+.chart-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.period-box{background:var(--s);border:1px solid var(--br);border-radius:8px;padding:12px;margin:10px 0}
+.period-box h4{margin:0 0 8px;color:var(--ti);font-size:14px}
+.period-box .row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.bc-alert{background:#fff0c2;border:2px solid #e67e22;border-radius:8px;padding:14px;margin:10px 0}
+.bc-alert b{color:#7a5a00}
+.best-worst{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.best-worst .card{border-left:4px solid #1e8449}
+.best-worst .card.worst{border-left-color:#c0392b}
+.profil-card{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:start}
+.profil-card .photo{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--b)}
+.profil-card .photo-placeholder{width:80px;height:80px;border-radius:50%;background:var(--s);display:grid;place-items:center;font-size:30px;color:var(--m)}
+.profil-card .infos h3{margin:0 0 4px}
+.profil-card .infos p{margin:2px 0;font-size:13px;color:var(--m)}
+.limited-notice{background:#fff0c2;border:2px solid #e67e22;border-radius:8px;padding:10px 14px;margin:10px 0;color:#7a5a00;font-size:13px}
+@media(max-width:600px){.best-worst{grid-template-columns:1fr}}
+@media print{
+  header,nav,.bar,button,.no-print,.tabs,.filters,.tile,.grid>.proj,.period-box,.bc-alert,.help,.auth-screen{display:none!important}
+  body{background:#fff;color:#000;font-size:11px}
+  main{max-width:100%;padding:0;margin:0}
+  .card{border:1px solid #999;box-shadow:none;page-break-inside:avoid;padding:8px}
+  table{min-width:0;font-size:10px}
+  th,td{padding:4px 6px}
+  h2{font-size:16px}
+  .doc-header{page-break-inside:avoid}
+  .doc-title{font-size:16px}
+  .kpi{grid-template-columns:repeat(4,1fr)}
+  .kpi .num{font-size:16px}
+  .kpi .lbl{font-size:9px}
+  .best-worst{grid-template-columns:1fr 1fr}
+  tr,.doc-sign,.sign-block{page-break-inside:avoid}
+  @page{margin:10mm}
+}
+#pdf-toast,#auth-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e8449;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s}
+.auth-screen{position:fixed;inset:0;background:linear-gradient(135deg,#0b2a5b,#0866FF);display:none;place-items:center;z-index:10000;padding:20px;overflow-y:auto}
+.auth-screen.active{display:grid}
+.auth-box{background:#fff;border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);color:#1c2b39}
+.auth-box .logo-big{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#1e88e5,#0b57d0);display:grid;place-items:center;font-weight:800;font-size:32px;color:#fff;margin:0 auto 14px}
+.auth-box h1{text-align:center;color:#0b2a5b;margin:0 0 4px;font-size:24px}
+.auth-box .sub{text-align:center;color:#52627a;font-size:13px;margin-bottom:20px}
+.auth-box label{display:block;font-size:13px;color:#52627a;margin-bottom:4px;font-weight:600}
+.auth-box input,.auth-box select{width:100%;padding:12px;border:1px solid #d5deed;border-radius:8px;font-size:15px;margin-bottom:14px;background:#fff;color:#1c2b39}
+.auth-box button{width:100%;padding:12px;font-size:16px;font-weight:600;border-radius:8px;border:0;cursor:pointer}
+.auth-box .btn-primary{background:#0866FF;color:#fff}
+.auth-box .error{background:#fde0e0;color:#8a1c1c;padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;border-left:4px solid #c0392b}
+.auth-box .link{text-align:center;margin-top:14px;font-size:13px;color:#52627a}
+.auth-box .link a{color:#0866FF;cursor:pointer;text-decoration:underline;font-weight:600}
+.auth-box .profils-list{max-height:240px;overflow-y:auto;margin-bottom:12px}
+.auth-box .profil-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #d5deed;border-radius:8px;margin-bottom:6px;cursor:pointer;background:#fff;transition:all .15s}
+.auth-box .profil-item:hover{background:#eef2f8;border-color:#0866FF;transform:translateX(2px)}
+.auth-box .profil-item .avatar{width:44px;height:44px;border-radius:50%;background:#dfe8f7;display:grid;place-items:center;font-size:20px;overflow:hidden;flex-shrink:0}
+.auth-box .profil-item .avatar img{width:100%;height:100%;object-fit:cover}
+.auth-box .profil-item .info{flex:1;min-width:0}
+.auth-box .profil-item .info b{display:block;color:#0b2a5b;font-size:14px}
+.auth-box .profil-item .info small{color:#52627a;font-size:11px}
+#preview-overlay{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style></head><body>
+<div id="auth-screen" class="auth-screen"></div>
+<header>
+<div class="logo" aria-hidden="true">P</div>
+<div><b style="font-size:20px;letter-spacing:1px">PROLUX</b><small>TECHNITOP · LIGHTING MANAGEMENT</small></div>
+<div class="actions">
+<span class="chip" id="profil-chip">◉ Non connecté</span>
+<button type="button" onclick="back()" aria-label="Retour">← Retour</button>
+<button type="button" onclick="go({})" aria-label="Accueil">⌂ Accueil</button>
+<button type="button" class="s" id="tb" onclick="toggleTheme()" aria-label="Changer de thème">Mode clair</button>
+</div>
+</header>
+<input type="file" id="f" accept=".json" hidden onchange="importJSON(this.files[0])">
+<input type="file" id="photo-input" accept="image/*" hidden onchange="handlePhotoUpload(this.files[0])">
+<nav id="bc" aria-label="Fil d'Ariane"></nav>
+<main id="m"></main>
+<script>
+/* ============================================================
+   PROLUX – TECHNITOP v18
+   - Impression professionnelle (marges 10mm, pas de boutons)
+   - Numéro trésorerie TR + DDMMYYYY
+   - Suivi coût par endroit = montant BC
+   - Mauvais luminaires par période
+   - Suppression des graphiques inutiles
+   ============================================================ */
+
+const K='prolux_v18', THEME_KEY='prolux_theme', AUTH_KEY='prolux_auth';
+const TYPES=['Réglette LED','Tube LED','Cloche LED industrielle','Projecteur LED','Spot LED','Luminaire étanche','Autre'];
+const ETATS=['opérationnel','défectueux','remplacé','hors service'];
+const NATURES={remplacement:'Remplacement', verification:'Vérification', nouvelle_installation:'Nouvelle installation'};
+const NORMES_LUX = {
+  'Bureaux – lecture/écriture':500,'Bureaux – saisie/archivage':300,'Circulation/couloir':100,
+  'Sanitaires/vestiaires':200,'Atelier – travail mécanique':300,'Atelier – contrôle qualité':500,
+  'Atelier – électronique fine':750,'Entrepôt – chargement':200,'Entrepôt – emballage':300,
+  'Salle de réunion':500,'Accueil/réception':300,'Autre (saisir)':0
+};
+
+const Store = {
+  load(){ try{ return JSON.parse(localStorage.getItem(K)||'null') || {p:[],cl:[],c:{},params:defaultParams()}; }catch(e){ return {p:[],cl:[],c:{},params:defaultParams()}; } },
+  save(){ try{ localStorage.setItem(K,JSON.stringify(D)); }catch(e){ alert('Stockage plein ou indisponible'); } }
+};
+const Auth = {
+  load(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY)||'null') || {profils:[],connecte:null}; }catch(e){ return {profils:[],connecte:null}; } },
+  save(){ try{ localStorage.setItem(AUTH_KEY,JSON.stringify(AuthData)); }catch(e){} }
+};
+function defaultParams(){
+  return {
+    entreprise:{nom:'PROLUX',adresse:'',tel:'',email:'',nif:'',rc:''},
+    tva:19, devise:'DZD',
+    tarifs:{mainOeuvre:0, deplacement:0, diagnostic:0, installation:0, remplacement:0},
+    prixAppareils:{}, coutRemplacement:{},
+    prixInstallation:500,
+    seuilBC:100000,
+    impression:{
+      taillePolice:'normale',
+      noirEtBlanc:true,
+      afficherEntete:true,
+      afficherSignatures:true,
+      afficherFooter:true,
+      margeMm:10,
+      orientation:'portrait',
+      afficherGraphiques:false,
+      afficherTotaux:true,
+      compacter:true
+    }
+  };
+}
+let D = Store.load();
+if(!D.profils) D.profils = [];
+let AuthData = Auth.load();
+let S = {};
+
+/* ====== UTILITAIRES ====== */
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd = d => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString('fr-FR') : '—';
+const fdate = d => d ? new Date(d).toISOString().slice(0,10) : new Date().toISOString().slice(0,10);
+const money = n => (+n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const P=()=>D.p.find(x=>x.id==S.p), A=()=>P()?.a.find(x=>x.id==S.a), Z=()=>A()?.z.find(x=>x.id==S.z);
+const now = () => new Date();
+const year = () => now().getFullYear();
+const today = () => new Date().toISOString().slice(0,10);
+const inRange = (d, from, to) => { if(!d) return true; if(from && d<from) return false; if(to && d>to) return false; return true; };
+const dateDDMMYYYY = () => {
+  const d = new Date();
+  return String(d.getDate()).padStart(2,'0') + String(d.getMonth()+1).padStart(2,'0') + d.getFullYear();
+};
+
+/* ====== AUTHENTIFICATION ====== */
+function profilActif(){ if(AuthData.connecte){ return AuthData.profils.find(x=>x.id===AuthData.connecte) || null; } return null; }
+function isAdmin(){ const p = profilActif(); return !p || p.role === 'administrateur'; }
+function isIntervenant(){ const p = profilActif(); return p && p.role === 'intervenant'; }
+function updateProfilChip(){
+  const p = profilActif(); const chip = document.getElementById('profil-chip');
+  if(!chip) return;
+  if(!p) { chip.textContent = '◉ Non connecté'; return; }
+  chip.textContent = '◉ ' + (p.prenom||'') + ' ' + (p.nom||'') + ' (' + p.role + ')';
+  chip.onclick = () => { if(confirm('Se déconnecter ?')) logout(); };
+  chip.title = 'Cliquer pour se déconnecter';
+}
+function renderAuth(){
+  const el = document.getElementById('auth-screen'); if(!el) return;
+  if(AuthData.connecte){
+    const p = AuthData.profils.find(x=>x.id===AuthData.connecte);
+    if(p){ el.classList.remove('active'); D.profilActif = p.id; if(!D.profils.find(x=>x.id===p.id)) D.profils.push(p); Store.save(); render(); return; }
+  }
+  el.classList.add('active');
+  if(AuthData.profils.length > 0){
+    el.innerHTML = `<div class="auth-box"><div class="logo-big">P</div><h1>PROLUX</h1><div class="sub">TECHNITOP · Connexion</div><div id="auth-error"></div><label>Sélectionnez votre profil</label><div class="profils-list">${AuthData.profils.map(p=>`<div class="profil-item" onclick="loginProfil('${p.id}')"><div class="avatar">${p.photo?`<img src="${p.photo}">`:'👤'}</div><div class="info"><b>${esc((p.prenom||'')+' '+(p.nom||''))}</b><small>${esc(p.mobile||'')} · ${esc(p.role||'')}</small></div></div>`).join('')}</div><div class="link">Nouveau ici ? <a onclick="showInscription()">Créer un compte</a></div></div>`;
+  } else { showInscription(); }
+}
+function showInscription(){
+  const el = document.getElementById('auth-screen'); el.classList.add('active');
+  el.innerHTML = `<div class="auth-box"><div class="logo-big">P</div><h1>PROLUX</h1><div class="sub">TECHNITOP · Créer un compte</div><div id="auth-error"></div><label>Prénom *</label><input id="in_prenom" placeholder="Votre prénom"><label>Nom *</label><input id="in_nom" placeholder="Votre nom"><label>Numéro mobile *</label><input id="in_mobile" type="tel" placeholder="Ex. 0555123456"><label>Rôle</label><select id="in_role"><option value="administrateur">Administrateur</option><option value="intervenant">Intervenant</option></select><label>Fonction (optionnel)</label><input id="in_fonction" placeholder="Ex. Technicien, Chef d'équipe…"><button class="btn-primary" onclick="inscrire()">Créer mon compte</button>${AuthData.profils.length > 0 ? '<div class="link"><a onclick="renderAuth()">← Retour à la connexion</a></div>' : ''}</div>`;
+}
+function inscrire(){
+  const prenom = $('#in_prenom').value.trim(), nom = $('#in_nom').value.trim(), mobile = $('#in_mobile').value.trim().replace(/\s/g,''), role = $('#in_role').value, fonction = $('#in_fonction').value.trim();
+  const err = $('#auth-error');
+  if(!prenom) { err.innerHTML = '<div class="error">Prénom obligatoire</div>'; return; }
+  if(!nom) { err.innerHTML = '<div class="error">Nom obligatoire</div>'; return; }
+  if(!mobile) { err.innerHTML = '<div class="error">Numéro mobile obligatoire</div>'; return; }
+  if(!/^[0-9+]{8,15}$/.test(mobile)) { err.innerHTML = '<div class="error">Numéro invalide</div>'; return; }
+  if(AuthData.profils.some(p=>p.mobile===mobile)){ err.innerHTML = '<div class="error">Numéro déjà enregistré</div>'; return; }
+  const newProfil = {id: uid(), prenom, nom, mobile, role, fonction: fonction||'', tel: mobile, email: '', photo: '', dateCreation: new Date().toISOString()};
+  AuthData.profils.push(newProfil); AuthData.connecte = newProfil.id; Auth.save();
+  if(!D.profils.find(x=>x.id===newProfil.id)) D.profils.push(newProfil);
+  D.profilActif = newProfil.id; Store.save();
+  document.getElementById('auth-screen').classList.remove('active'); render(); toast('Bienvenue '+prenom+' !');
+}
+function loginProfil(id){
+  const p = AuthData.profils.find(x=>x.id===id); if(!p) return;
+  AuthData.connecte = p.id; Auth.save();
+  if(!D.profils.find(x=>x.id===p.id)) D.profils.push(p);
+  D.profilActif = p.id; Store.save();
+  document.getElementById('auth-screen').classList.remove('active'); render(); toast('Connecté : '+p.prenom+' '+p.nom);
+}
+function logout(){ AuthData.connecte = null; Auth.save(); document.getElementById('m').innerHTML = ''; renderAuth(); }
+function toast(msg){
+  const t = document.createElement('div'); t.id = 'auth-toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, 2500);
+}
+
+/* ====== NAVIGATION ====== */
+function go(o){ if(!AuthData.connecte){ renderAuth(); return; } S=o; render(); scrollTo(0,0); }
+function back(){
+  if(S.v=='client'||S.v=='newclient') return go({v:'clients'});
+  if(S.v=='interv') return go({p:S.p,a:S.a,z:S.z});
+  if(S.v=='newattache') return go({p:S.p,a:S.a,z:S.z,v:'attaches'});
+  if(['tresorerie','calc','validation','inventaire','doc','immobilisation','attaches','profils','profil','newprofil','param-impression'].includes(S.v)) return go({p:S.p});
+  if(S.v=='rapport'||S.v=='rapportFin'||S.v=='rapportTech') return go({v:'rapports'});
+  if(S.z) return go({p:S.p,a:S.a});
+  if(S.a) return go({p:S.p});
+  if(S.p) return go({v:'projets'});
+  return go({});
+}
+function crumbs(){
+  let h='<a onclick="go({})">Accueil</a>';
+  if(S.v=='rapport'||S.v=='rapportFin'||S.v=='rapportTech') return h+' › <a onclick="go({v:\'rapports\'})">Rapports</a>';
+  if(S.v=='profils'||S.v=='profil'||S.v=='newprofil') return h+' › <a onclick="go({v:\'profils\'})">Profils</a>';
+  if(S.v=='param-impression') return h+' › Paramètres impression';
+  const p=P(); if(!p) return h;
+  const c=D.cl.find(x=>x.id==p.cid);
+  if(c) h+=` › <a onclick="go({v:'client',cl:'${c.id}'})">${esc(c.name)}</a>`;
+  h+=` › <a onclick="go({p:'${p.id}'})">${esc(p.name)}</a>`;
+  if(S.v=='tresorerie') return h+' › Trésorerie';
+  if(S.v=='calc') return h+' › Calculateur';
+  if(S.v=='validation') return h+' › Validation';
+  if(S.v=='inventaire') return h+' › Inventaire';
+  if(S.v=='immobilisation') return h+' › Immobilisation';
+  if(S.v=='doc') return h+' › Document';
+  const a=A(); if(!a) return h;
+  h+=` › <a onclick="go({p:'${p.id}',a:'${a.id}'})">${esc(a.name)}</a>`;
+  const z=Z(); if(!z) return h;
+  h+=` › <a onclick="go({p:'${p.id}',a:'${a.id}',z:'${z.id}'})">${esc(z.name)}</a>`;
+  if(S.v=='interv') return h+' › Intervention';
+  if(S.v=='attaches') return h+' › Fiches d\'intervention';
+  if(S.v=='newattache') return h+' › Nouvelle intervention';
+  return h;
+}
+function render(){
+  if(!AuthData.connecte){ renderAuth(); return; }
+  updateProfilChip();
+  $('#bc').innerHTML=crumbs(); const m=$('#m');
+  if(S.v=='new') m.innerHTML=newForm();
+  else if(S.v=='clients') m.innerHTML=clients();
+  else if(S.v=='client') m.innerHTML=fiche();
+  else if(S.v=='newclient') m.innerHTML=newC();
+  else if(S.v=='param') m.innerHTML=param();
+  else if(S.v=='param-impression') m.innerHTML=paramImpression();
+  else if(S.v=='rapports') m.innerHTML=rapports();
+  else if(S.v=='rapportFin') m.innerHTML=rapportFin();
+  else if(S.v=='rapportTech') m.innerHTML=rapportTech();
+  else if(S.v=='calc') m.innerHTML=calcProjet();
+  else if(S.v=='validation') m.innerHTML=validationProjet();
+  else if(S.v=='interv') m.innerHTML=formInterv();
+  else if(S.v=='tresorerie') m.innerHTML=tresorerie();
+  else if(S.v=='inventaire') m.innerHTML=inventaire();
+  else if(S.v=='immobilisation') m.innerHTML=immobilisation();
+  else if(S.v=='doc') m.innerHTML=docPrint();
+  else if(S.v=='attaches') m.innerHTML=listeAttaches();
+  else if(S.v=='newattache') m.innerHTML=newAttacheForm();
+  else if(S.v=='profils') m.innerHTML=profilsPage();
+  else if(S.v=='profil') m.innerHTML=profilPage();
+  else if(S.v=='newprofil') m.innerHTML=newProfilForm();
+  else if(!S.p) m.innerHTML=(S.v=='projets')?projets():home();
+  else if(!S.a) m.innerHTML=head(P())+endroits();
+  else if(!S.z) m.innerHTML=head(P())+zones();
+  else m.innerHTML=lums();
+}
+function home(){
+  const t=[['projets','▦','Projets','Clients, endroits, zones, luminaires'],
+    ['clients','♟','Clients','Fiches et coordonnées'],
+    ['param','⚙','Paramètres','Entreprise, tarifs, TVA'],
+    ['rapports','☰','Rapports','Trésorerie, financement, budget'],
+    ['profils','👤','Profils','Comptes et signatures'],
+    ['param-impression','🖨','Paramètres impression','Taille police, noir & blanc, en-têtes']];
+  return `<div class="tiles">${t.map(x=>`<button type="button" class="tile" onclick="go({v:'${x[0]}'})"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`;
+}
+
+/* ====== MIGRATION ====== */
+function mig(){
+  D.cl=D.cl||[]; D.c=D.c||{}; D.params=D.params||defaultParams(); D.profils=D.profils||[];
+  D.params.tarifs=Object.assign(defaultParams().tarifs,D.params.tarifs||{});
+  D.params.prixAppareils=Object.assign({},D.params.prixAppareils||{});
+  D.params.coutRemplacement=Object.assign({},D.params.coutRemplacement||{});
+  D.params.entreprise=Object.assign(defaultParams().entreprise,D.params.entreprise||{});
+  D.params.prixInstallation=D.params.prixInstallation??500;
+  D.params.seuilBC=D.params.seuilBC??100000;
+  D.params.impression = Object.assign(defaultParams().impression, D.params.impression||{});
+  D.p.forEach(p=>{
+    if(!p.client) return;
+    if(!p.cid||!D.cl.some(c=>c.id==p.cid)){ let c=D.cl.find(x=>x.name==p.client);
+      if(!c){ c={id:uid(),name:p.client,contact:p.contact||'',tel:p.tel||'',email:'',addr:p.addr||'',nif:'',obs:'',arch:false}; D.cl.push(c); }
+      p.cid=c.id; }
+    p.params=p.params||{tva:D.params.tva,devise:D.params.devise,tarifs:{...D.params.tarifs}};
+    p.a=p.a||[]; p.attaches=p.attaches||[]; p.interventions=p.interventions||[];
+    p.inventaires=p.inventaires||[]; p.eclHistory=p.eclHistory||[]; p.bc=p.bc||[];
+    p.attaches.forEach(a=>{ if(a.valide===undefined) a.valide=false; });
+  });
+  recalcCounters();
+  AuthData.profils.forEach(ap=>{ if(!D.profils.find(x=>x.id===ap.id)) D.profils.push(ap); });
+  if(AuthData.connecte) D.profilActif = AuthData.connecte;
+  Store.save();
+}
+function recalcCounters(){
+  D.c={}; const re=/^([A-Z0-9]+?)(\d{4})$/;
+  const walk=o=>{ if(!o||typeof o!=='object') return;
+    if(o.code&&re.test(o.code)){ const m=o.code.match(re); D.c[m[1]]=Math.max(D.c[m[1]]||0,+m[2]); }
+    for(const k in o) walk(o[k]); };
+  walk(D.p);
+}
+
+/* ====== CLIENTS ====== */
+const cls=()=>{ const q=(S.q||'').toLowerCase(); return D.cl.filter(c=>!c.arch&&(c.name+' '+(c.contact||'')+' '+(c.tel||'')).toLowerCase().includes(q)); };
+const cbtn=l=>l.map(c=>`<button type="button" class="proj" onclick="go({v:'client',cl:'${c.id}'})">${esc(c.name)}<br><small>${esc(c.contact||'—')} · ${esc(c.tel||'—')} · ${D.p.filter(p=>p.cid==c.id).length} projet(s)</small></button>`).join('')||'<p class="empty">Aucun client.</p>';
+function fl(){ $('#cl').innerHTML=cbtn(cls()); }
+function clients(){
+  const limited = isIntervenant();
+  return `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+    <div><h2 style="margin-bottom:2px">Clients</h2><span style="color:var(--m)">Gestion des fiches clients</span></div>
+    ${limited?'':'<button type="button" onclick="go({v:\'newclient\'})">+ Nouveau client</button>'}</div>
+    ${limited?'<div class="limited-notice">⚠ Mode intervenant : lecture seule.</div>':''}
+    <div class="searchwrap"><input id="q" placeholder="Rechercher…" value="${esc(S.q||'')}" oninput="S.q=this.value;fl()">
+    ${S.q?'<button type="button" class="clr" onclick="S.q=\'\';render()">✕</button>':''}</div>
+    <div class="grid" id="cl">${cbtn(cls())}</div>`;
+}
+function cform(c){ const f=(i,l,v,t='text')=>`<div><label>${l}</label><input id="${i}" type="${t}" value="${esc(v)}"></div>`;
+  return `<div class="row">${f('k1','Raison sociale',c.name)+f('k2','Contact',c.contact)+f('k3','Téléphone',c.tel,'tel')+f('k4','E-mail',c.email,'email')+f('k5','Adresse',c.addr)+f('k6','NIF',c.nif)}</div><label>Observations</label><textarea id="k7" rows="3">${esc(c.obs)}</textarea>`; }
+function fiche(){ const c=D.cl.find(x=>x.id==S.cl); if(!c) return '<p>Client introuvable.</p>';
+  const limited = isIntervenant();
+  return `<h2>${esc(c.name)}</h2><div class="card">${cform(c)}<div class="bar">
+    ${limited?'':'<button type="button" onclick="saveC(\''+c.id+'\')">Enregistrer</button><button type="button" class="s" onclick="arch(\''+c.id+'\')">Archiver</button><button type="button" class="danger" onclick="delClient(\''+c.id+'\')">Supprimer</button>'}
+    </div></div>
+    <h3>Projets</h3><div class="grid">${D.p.filter(p=>p.cid==c.id).map(p=>`<button type="button" class="proj" onclick="go({p:'${p.id}'})">${esc(p.name)}<br><small>${esc(p.addr||'')}</small></button>`).join('')||'<p class="empty">Aucun projet.</p>'}</div>`; }
+function newC(){ return `<h2>Nouveau client</h2><div class="card">${cform({})}<button type="button" onclick="saveC()">Créer</button></div>`; }
+function saveC(id){ const v=i=>$('#'+i).value.trim(); if(!v('k1')) return alert('Raison sociale requise');
+  const o={name:v('k1'),contact:v('k2'),tel:v('k3'),email:v('k4'),addr:v('k5'),nif:v('k6'),obs:v('k7')};
+  if(id){ Object.assign(D.cl.find(x=>x.id==id),o); D.p.forEach(p=>{ if(p.cid==id) p.client=o.name; }); }
+  else D.cl.push({id:uid(),arch:false,...o});
+  Store.save(); go({v:'clients'}); }
+function arch(id){ if(confirm('Archiver ?')){ D.cl.find(x=>x.id==id).arch=true; Store.save(); go({v:'clients'}); } }
+function delClient(id){ const n=D.p.filter(p=>p.cid==id).length; if(n) return alert(`Impossible : ${n} projet(s).`);
+  if(confirm('Supprimer ?')){ D.cl=D.cl.filter(x=>x.id!=id); Store.save(); go({v:'clients'}); } }
+
+/* ====== PARAMÈTRES ====== */
+function param(){
+  if(isIntervenant()) return '<div class="limited-notice">⚠ Mode intervenant : accès refusé.</div>';
+  const e=D.params.entreprise, t=D.params.tarifs, pa=D.params.prixAppareils, cr=D.params.coutRemplacement;
+  const f=(id,l,v,ty='text')=>`<div><label>${l}</label><input id="${id}" type="${ty}" value="${esc(v)}"></div>`;
+  const prixRows = TYPES.map((tp,i)=>`<div class="row">
+    <div><label>${tp} — prix (DZD)</label><input id="pa_${i}" type="number" step="0.01" min="0" value="${pa[tp]||0}"></div>
+    <div><label>${tp} — coût remplacement (DZD)</label><input id="cr_${i}" type="number" step="0.01" min="0" value="${cr[tp]||0}"></div>
+  </div>`).join('');
+  return `<h2>Paramètres</h2>
+  <div class="card"><h3>Entreprise prestataire</h3>
+    <div class="row">${f('p1','Nom',e.nom)+f('p2','Adresse',e.adresse)+f('p3','Téléphone',e.tel,'tel')+f('p4','E-mail',e.email,'email')+f('p5','NIF',e.nif)+f('p6','RC',e.rc)}</div>
+    <h3>Tarifs main d'œuvre (DZD)</h3><div class="row">
+      ${f('t1','Main d’œuvre (h)',t.mainOeuvre,'number')+f('t2','Déplacement',t.deplacement,'number')+f('t3','Diagnostic',t.diagnostic,'number')+f('t4','Installation',t.installation,'number')+f('t5','Remplacement',t.remplacement,'number')}
+    </div>
+    <h3>Prix des appareils et coût de remplacement (DZD)</h3>
+    ${prixRows}
+    <h3>Prix d'installation et seuil bon de commande</h3>
+    <div class="row">
+      ${f('pi','Prix d’installation par luminaire (DZD)',D.params.prixInstallation,'number')}
+      ${f('sb','Seuil bon de commande (DZD)',D.params.seuilBC,'number')}
+    </div>
+    <h3>TVA et devise</h3><div class="row">
+      ${f('tv','TVA (%)',D.params.tva,'number')}
+      <div><label>Devise</label><select id="dv">${['DZD','EUR','USD'].map(x=>`<option${x==D.params.devise?' selected':''}>${x}</option>`).join('')}</select></div>
+    </div><button type="button" onclick="saveParams()">Enregistrer</button></div>
+    <div class="card" style="margin-top:14px"><h3>Sauvegarde</h3><div class="bar">
+      <button type="button" onclick="exportJSON()">Sauvegarder (JSON)</button>
+      <button type="button" class="s" onclick="document.getElementById('f').click()">Restaurer</button></div></div>`;
+}
+function saveParams(){
+  const v=i=>$('#'+i).value.trim();
+  D.params.entreprise={nom:v('p1'),adresse:v('p2'),tel:v('p3'),email:v('p4'),nif:v('p5'),rc:v('p6')};
+  D.params.tarifs={mainOeuvre:+v('t1')||0,deplacement:+v('t2')||0,diagnostic:+v('t3')||0,installation:+v('t4')||0,remplacement:+v('t5')||0};
+  D.params.prixAppareils={}; D.params.coutRemplacement={};
+  TYPES.forEach((tp,i)=>{
+    D.params.prixAppareils[tp]=+$('#pa_'+i).value||0;
+    D.params.coutRemplacement[tp]=+$('#cr_'+i).value||0;
+  });
+  D.params.prixInstallation=+v('pi')||500;
+  D.params.seuilBC=+v('sb')||100000;
+  D.params.tva=+v('tv')||19; D.params.devise=$('#dv').value;
+  D.p.forEach(p=>{ p.params=p.params||{}; p.params.tva=D.params.tva; p.params.devise=D.params.devise; });
+  Store.save(); alert('Enregistré'); render();
+}
+
+/* ====== PARAMÈTRES IMPRESSION (ENRICHI) ====== */
+function paramImpression(){
+  if(isIntervenant()) return '<div class="limited-notice">⚠ Mode intervenant : accès refusé.</div>';
+  const imp = D.params.impression || defaultParams().impression;
+  return `<h2>🖨 Paramètres impression</h2>
+    <div class="help">Ces paramètres s'appliquent à <b>toutes les impressions PDF</b>. L'aperçu affiche exactement ce qui sera imprimé.</div>
+    
+    <div class="card">
+      <h3>📏 Taille de police</h3>
+      <div class="row">
+        <div><label><input type="radio" name="taille" value="tres_petit" ${imp.taillePolice==='tres_petit'?'checked':''}> Très petit (8px)</label></div>
+        <div><label><input type="radio" name="taille" value="petit" ${imp.taillePolice==='petit'?'checked':''}> Petit (9px)</label></div>
+        <div><label><input type="radio" name="taille" value="normale" ${(imp.taillePolice==='normale'||!imp.taillePolice)?'checked':''}> Normale (10px)</label></div>
+        <div><label><input type="radio" name="taille" value="grand" ${imp.taillePolice==='grand'?'checked':''}> Grand (11px)</label></div>
+      </div>
+    </div>
+    
+    <div class="card" style="margin-top:14px">
+      <h3>📄 Orientation</h3>
+      <div class="row">
+        <div><label><input type="radio" name="orientation" value="portrait" ${imp.orientation!=='landscape'?'checked':''}> Portrait</label></div>
+        <div><label><input type="radio" name="orientation" value="landscape" ${imp.orientation==='landscape'?'checked':''}> Paysage</label></div>
+      </div>
+    </div>
+    
+    <div class="card" style="margin-top:14px">
+      <h3>🎨 Couleurs</h3>
+      <label>
+        <input type="checkbox" id="imp_nb" ${imp.noirEtBlanc!==false?'checked':''}>
+        <span><b>Imprimer en noir et blanc</b> (économie d'encre)</span>
+      </label>
+    </div>
+    
+    <div class="card" style="margin-top:14px">
+      <h3>📋 Éléments à afficher</h3>
+      <label style="margin-bottom:8px">
+        <input type="checkbox" id="imp_entete" ${imp.afficherEntete!==false?'checked':''}>
+        <span>En-tête prestataire + client</span>
+      </label>
+      <label style="margin-bottom:8px">
+        <input type="checkbox" id="imp_signatures" ${imp.afficherSignatures!==false?'checked':''}>
+        <span>Signatures en bas</span>
+      </label>
+      <label style="margin-bottom:8px">
+        <input type="checkbox" id="imp_footer" ${imp.afficherFooter!==false?'checked':''}>
+        <span>Pied de page (type + référence + date)</span>
+      </label>
+      <label style="margin-bottom:8px">
+        <input type="checkbox" id="imp_graphiques" ${imp.afficherGraphiques?'checked':''}>
+        <span>Graphiques (si présents)</span>
+      </label>
+      <label style="margin-bottom:8px">
+        <input type="checkbox" id="imp_totaux" ${imp.afficherTotaux!==false?'checked':''}>
+        <span>Totaux HT / TVA / TTC</span>
+      </label>
+      <label>
+        <input type="checkbox" id="imp_compacter" ${imp.compacter!==false?'checked':''}>
+        <span>Compacter les tableaux (police plus petite, marges réduites)</span>
+      </label>
+    </div>
+    
+    <div class="card" style="margin-top:14px">
+      <h3>📐 Marges</h3>
+      <div class="row">
+        <div><label>Marge (mm)</label><input id="imp_marge" type="number" min="5" max="25" value="${imp.margeMm||10}"></div>
+      </div>
+      <p style="color:var(--m);font-size:13px">10 mm recommandé (marge standard)</p>
+    </div>
+    
+    <div class="card" style="margin-top:14px">
+      <h3>✅ Actions</h3>
+      <div class="bar">
+        <button type="button" class="ok" onclick="saveParamImpression()">💾 Enregistrer</button>
+        <button type="button" class="s" onclick="go({})">Retour</button>
+      </div>
+    </div>`;
+}
+function saveParamImpression(){
+  const taille = document.querySelector('input[name="taille"]:checked')?.value || 'normale';
+  const orientation = document.querySelector('input[name="orientation"]:checked')?.value || 'portrait';
+  D.params.impression = {
+    taillePolice: taille,
+    orientation: orientation,
+    noirEtBlanc: document.getElementById('imp_nb').checked,
+    afficherEntete: document.getElementById('imp_entete').checked,
+    afficherSignatures: document.getElementById('imp_signatures').checked,
+    afficherFooter: document.getElementById('imp_footer').checked,
+    afficherGraphiques: document.getElementById('imp_graphiques').checked,
+    afficherTotaux: document.getElementById('imp_totaux').checked,
+    compacter: document.getElementById('imp_compacter').checked,
+    margeMm: Math.max(5, Math.min(25, +document.getElementById('imp_marge').value||10))
+  };
+  Store.save();
+  alert('Paramètres impression enregistrés.');
+  go({});
+}
+
+/* ====== THÈME ====== */
+function setTheme(t){ document.documentElement.dataset.theme=t; localStorage.setItem(THEME_KEY,t);
+  $('#tb').textContent=t=='dark'?'☀ Mode clair':'☾ Mode sombre'; }
+function toggleTheme(){ setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark'); }
+
+/* ====== PROJETS ====== */
+function projets(){ const list=D.p.map(p=>`<button type="button" class="proj" onclick="go({p:'${p.id}'})">${esc(p.client)}<br><small>${esc(p.name)}</small></button>`).join('')||'<p class="empty">Aucun projet.</p>';
+  const limited = isIntervenant();
+  return `<div class="bar">${limited?'':'<button type="button" onclick="go({v:\'new\'})">+ Nouveau projet</button>'}</div><div class="grid">${list}</div>`; }
+function newForm(){ const f=(i,l,t='text')=>`<label>${l}</label><input id="${i}" type="${t}">`; const cl=D.cl.filter(c=>!c.arch);
+  return `<h2>Nouveau projet</h2><div class="card"><div class="row">
+    <div><label>Client</label><select id="c1">${cl.length?cl.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join(''):'<option value="">— Créez un client —</option>'}</select></div>
+    ${f('c2','Nom du projet')+f('c3','Adresse site')+f('c4','Contact client')+f('c5','Téléphone','tel')}
+    <div><label>Date</label><input id="c6" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+  </div>${f('c7','Description')+f('c8','Observations')}
+  <button type="button" onclick="addP()">Créer</button></div>`; }
+function addP(){ const v=i=>$('#'+i).value.trim(); const c=D.cl.find(x=>x.id==v('c1'));
+  if(!c||!v('c2')) return alert('Client et nom requis');
+  D.p.push({id:uid(),client:c.name,cid:c.id,name:v('c2'),addr:v('c3'),contact:v('c4'),tel:v('c5'),
+    date:v('c6'),desc:v('c7'),obs:v('c8'),a:[],attaches:[],interventions:[],inventaires:[],eclHistory:[],bc:[],valide:false,
+    params:{tva:D.params.tva,devise:D.params.devise,tarifs:{...D.params.tarifs}}});
+  Store.save(); go({v:'projets'}); }
+function head(p){
+  const limited = isIntervenant();
+  return `<h2>${esc(p.client)} – ${esc(p.name)}</h2>
+    <p style="color:var(--m)">${esc(p.addr||'—')} · ${fd(p.date)} ${p.valide?'<span class="badge-valid">✓ Validé</span>':'<span class="badge-pending">En cours</span>'}</p>
+    ${limited?'<div class="limited-notice">⚠ Mode intervenant : accès limité.</div>':''}
+    <div class="bar">
+      ${limited?'':'<button type="button" class="s" onclick="go({p:\''+p.id+'\',v:\'validation\'})">Validation & calculs</button>'}
+      <button type="button" class="s" onclick="go({p:'${p.id}',v:'inventaire'})">Inventaire</button>
+      <button type="button" class="s" onclick="go({p:'${p.id}',v:'immobilisation'})">Immobilisation</button>
+      <button type="button" class="s" onclick="go({p:'${p.id}',v:'tresorerie'})">Trésorerie</button>
+      ${limited?'':'<button type="button" class="danger sm" onclick="delProjet(\''+p.id+'\')">Supprimer</button>'}
+    </div>`;
+}
+function delProjet(id){ if(confirm('Supprimer ce projet ?')){ D.p=D.p.filter(x=>x.id!=id); Store.save(); go({v:'projets'}); } }
+
+/* ====== ENDROITS ====== */
+function endroits(){
+  const p=P(); const items=p.a.map(a=>`<div style="position:relative">
+      <button type="button" class="proj" style="width:100%" onclick="go({p:'${p.id}',a:'${a.id}'})">${esc(a.name)}<br><small>Code ${esc(a.code)} · ${a.z.length} zone(s)</small></button>
+      ${isIntervenant()?'':`<button type="button" class="danger sm" style="position:absolute;top:6px;right:6px" onclick="delEndroit('${a.id}')">✕</button>`}
+    </div>`).join('');
+  return `<h2>Endroits / Ateliers</h2>
+    <div class="help">Chaque endroit possède un code unique. Les luminaires seront codés <b>AT10001</b>, <b>AT10002</b>…</div>
+    ${isIntervenant()?'':'<div class="card"><div class="row"><div><label>Nom de l\'endroit</label><input id="en_name" placeholder="Atelier 1, Administration…"></div><div><label>Code (2-6 car.)</label><input id="en_code" placeholder="AT1, ADM…" maxlength="6" style="text-transform:uppercase"></div></div><button type="button" onclick="addEndroit()">Ajouter l\'endroit</button></div>'}
+    <div class="grid" style="margin-top:12px">${items||'<p class="empty">Aucun endroit.</p>'}</div>`;
+}
+function addEndroit(){
+  const p=P(); const name=$('#en_name').value.trim(); const code=$('#en_code').value.trim().toUpperCase();
+  if(!name||!code) return alert('Nom et code requis');
+  if(p.a.some(x=>x.code==code)) return alert('Ce code existe déjà');
+  p.a.push({id:uid(),name,code,z:[]});
+  Store.save(); render();
+}
+function delEndroit(id){
+  const a=P().a.find(x=>x.id==id);
+  if(!confirm(`Supprimer "${a.name}" et ses zones ?`)) return;
+  P().a=P().a.filter(x=>x.id!=id); Store.save(); render();
+}
+
+/* ====== ZONES ====== */
+function zones(){
+  const p=P(), a=A();
+  const items=a.z.map(z=>`<div style="position:relative">
+      <button type="button" class="proj" style="width:100%" onclick="go({p:'${p.id}',a:'${a.id}',z:'${z.id}'})">${esc(z.name)}<br><small>${z.l.length} luminaire(s) · ${z.surface||'—'} m²</small></button>
+      ${isIntervenant()?'':`<button type="button" class="danger sm" style="position:absolute;top:6px;right:6px" onclick="delZone('${z.id}')">✕</button>`}
+    </div>`).join('');
+  return `<h2>Zones – ${esc(a.name)} (${esc(a.code)})</h2>
+    <div class="help">Une zone a des dimensions. L'éclairement sera calculé selon EN 12464-1.</div>
+    ${isIntervenant()?'':'<div class="card"><div class="row"><div><label>Nom de la zone</label><input id="zn_name" placeholder="Zone A, Ligne 1…"></div><div><label>Longueur (m)</label><input id="zn_L" type="number" step="0.1" min="0" value="5"></div><div><label>Largeur (m)</label><input id="zn_W" type="number" step="0.1" min="0" value="4"></div><div><label>Hauteur (m)</label><input id="zn_H" type="number" step="0.1" min="0" value="3"></div><div><label>Plan utile (m)</label><input id="zn_U" type="number" step="0.1" min="0" value="0.8"></div><div><label>Type de local (norme)</label><select id="zn_norm">'+Object.entries(NORMES_LUX).map(([k,v])=>`<option value="${v}">${k}${v?' → '+v+' lx':''}</option>`).join('')+'</select></div><div><label>Niveau cible (lux)</label><input id="zn_lux" type="number" min="0" value="300"></div></div><button type="button" onclick="addZone()">Ajouter la zone</button></div>'}
+    <div class="grid" style="margin-top:12px">${items||'<p class="empty">Aucune zone.</p>'}</div>`;
+}
+function addZone(){
+  const a=A(); const name=$('#zn_name').value.trim(); if(!name) return alert('Nom requis');
+  const L=+$('#zn_L').value||0, W=+$('#zn_W').value||0, H=+$('#zn_H').value||0, U=+$('#zn_U').value||0;
+  const norm=+$('#zn_norm').value||0; const lux=+$('#zn_lux').value||norm||300;
+  const surf=L*W;
+  a.z.push({id:uid(),name,L,W,H,U,surface:surf,norme:norm,lux,l:[]});
+  Store.save(); render();
+}
+function delZone(id){
+  const z=A().z.find(x=>x.id==id);
+  if(!confirm(`Supprimer "${z.name}" et ses luminaires ?`)) return;
+  A().z=A().z.filter(x=>x.id!=id); Store.save(); render();
+}
+
+/* ====== LUMINAIRES ====== */
+function luminaireFields(){
+  return `<div class="row">
+    <div><label>Type</label><select id="lu_type" onchange="toggleTubeField()">${TYPES.map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <div><label>Marque / référence</label><input id="lu_brand" placeholder="Philips, Osram…"></div>
+    <div><label>Puissance (W)</label><input id="lu_watt" type="number" step="0.1" min="0" value="18"></div>
+    <div><label>Flux (lm)</label><input id="lu_flux" type="number" min="0" value="1800"></div>
+    <div><label>Quantité (groupe)</label><input id="lu_qty" type="number" min="1" max="500" value="1"></div>
+    <div id="lu_tube_wrap" style="display:none"><label>Nombre de tubes</label><input id="lu_tubes" type="number" min="1" max="4" value="1"></div>
+  </div>
+  <div class="row">
+    <div><label>Date d'installation</label><input id="lu_inst" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div><label>Mise en service</label><input id="lu_serv" type="date"></div>
+    <div><label>Garantie (mois)</label><input id="lu_gm" type="number" min="0" value="24"></div>
+  </div>`;
+}
+function toggleTubeField(){
+  const t=$('#lu_type').value, w=$('#lu_tube_wrap');
+  if(w) w.style.display=(t==='Réglette LED'||t==='Tube LED')?'block':'none';
+}
+function lums(){
+  const p=P(), a=A(), z=Z();
+  const rows = z.l.map(l=>{
+    const s=wSt(l); const cls=s=='active'?'ok':s=='expirée'?'ko':s=='expire bientôt'?'warn':'';
+    return `<tr>
+      <td><b>${esc(l.code)}</b></td><td>${esc(l.type)}</td><td>${esc(l.brand||'—')}</td>
+      <td>${l.watt||0} W</td><td>${l.flux||0} lm</td><td>${l.tubes||'—'}</td>
+      <td>${fd(l.inst)}</td><td>${fd(wEnd(l))}</td><td><span class="tg ${cls}">${s}</span></td>
+      <td>${(l.interventions||[]).length}</td>
+      ${isIntervenant()?'':'<td><button type="button" class="danger sm" onclick="delLum(\''+l.id+'\')">✕</button></td>'}
+    </tr>`;
+  }).join('')||'<tr><td colspan="11" class="empty">Aucun luminaire.</td></tr>';
+  const calc = calcZoneEcl(z);
+  const insuf = calc.ecl < z.lux*0.9;
+  return `<h2>Zone : ${esc(z.name)} — ${esc(a.name)} (${esc(a.code)})</h2>
+    <div class="calc-result">
+      <p><b>Surface :</b> ${(z.surface||0).toFixed(1)} m²</p>
+      <p><b>Luminaires installés :</b> <b>${z.l.length}</b> · <b>Requis pour la norme :</b> <b>${calc.N}</b></p>
+      <p><b>Éclairement moyen estimé :</b> <b>${calc.ecl.toFixed(0)} lx</b> (cible ${z.lux||calc.cible} lx)</p>
+      <p><b>Flux total :</b> ${calc.phiTotal} lm</p>
+    </div>
+    ${insuf?`<div class="alert-insuf">⚠ Il reste <b>${calc.reste}</b> luminaire(s) à installer.</div>`:`<div class="alert-suf">✓ Conforme.</div>`}
+    <div class="bar">
+      <button type="button" class="ok" onclick="calculerZone()">🔄 Calculer / Recalculer</button>
+      <button type="button" class="s" onclick="printZone()">👁 Aperçu impression zone</button>
+      <button type="button" class="s" onclick="go({p:'${p.id}',a:'${a.id}',z:'${z.id}',v:'attaches'})">Interventions</button>
+      <button type="button" class="warn" onclick="go({p:'${p.id}',a:'${a.id}',z:'${z.id}',v:'newattache'})">+ Intervention</button>
+    </div>
+    ${isIntervenant()?'':'<div class="card">'+luminaireFields()+'<button type="button" onclick="addLums()">Ajouter luminaire(s)</button></div>'}
+    <div class="tw"><table>
+      <tr><th>Code</th><th>Type</th><th>Marque</th><th>W</th><th>lm</th><th>Tubes</th><th>Installé</th><th>Fin garantie</th><th>Garantie</th><th>Int.</th>${isIntervenant()?'':'<th></th>'}</tr>
+      ${rows}
+    </table></div>`;
+}
+function calcZoneEcl(z){
+  const surf = z.surface || (z.L*z.W) || 1;
+  const phiTotal = z.l.reduce((s,l)=>s+(+l.flux||0),0);
+  const uf = (z.l[0]?.uf)||0.7, mf=(z.l[0]?.mf)||0.8;
+  const ecl = (phiTotal*uf*mf)/surf;
+  const phiUnit = z.l.length ? (phiTotal/z.l.length) : 1800;
+  const N = z.lux && phiUnit ? Math.ceil((z.lux*surf)/(phiUnit*uf*mf)) : 0;
+  const reste = Math.max(0, N - z.l.length);
+  return {ecl, N, phiTotal, reste, cible: z.lux||0};
+}
+function addLums(){
+  const a=A(), z=Z(); if(!a||!z) return;
+  const type=$('#lu_type').value, brand=$('#lu_brand').value.trim();
+  const watt=+$('#lu_watt').value||0, flux=+$('#lu_flux').value||0;
+  const qty=Math.min(Math.max(+$('#lu_qty').value||1,1),500);
+  const tubes=(type==='Réglette LED'||type==='Tube LED')?+$('#lu_tubes').value||1:0;
+  const inst=$('#lu_inst').value, serv=$('#lu_serv').value, gm=+$('#lu_gm').value||0;
+  const existing=new Set();
+  const walk=o=>{ if(!o||typeof o!=='object') return; if(o.code) existing.add(o.code); for(const k in o) walk(o[k]); };
+  walk(D.p);
+  for(let i=0;i<qty;i++){
+    let n, code;
+    do{ n=(D.c[a.code]||0)+1; D.c[a.code]=n; code=a.code+String(n).padStart(4,'0'); }while(existing.has(code));
+    existing.add(code);
+    z.l.push({id:uid(),code,type,brand,watt,flux,tubes,inst,serv,gm,st:'opérationnel',interventions:[]});
+  }
+  Store.save(); render();
+}
+function delLum(id){
+  const z=Z(); if(!confirm('Supprimer ce luminaire ?')) return;
+  z.l=z.l.filter(x=>x.id!=id); recalcCounters(); Store.save(); render();
+}
+function calculerZone(){
+  const z=Z(); if(!z) return;
+  const calc = calcZoneEcl(z);
+  const garanties = z.l.map(l=>wSt(l));
+  const actives = garanties.filter(g=>g==='active').length;
+  const bientot = garanties.filter(g=>g==='expire bientôt').length;
+  const expirees = garanties.filter(g=>g==='expirée').length;
+  const nonRens = garanties.filter(g=>g==='non renseignée').length;
+  alert(
+    '📊 RÉSULTATS — Zone ' + z.name + '\n\n' +
+    '━━━ ÉCLAIREMENT ━━━\n' +
+    'Surface : ' + (z.surface||0).toFixed(1) + ' m²\n' +
+    'Luminaires installés : ' + z.l.length + '\n' +
+    'Luminaires requis : ' + calc.N + '\n' +
+    'Flux total : ' + calc.phiTotal + ' lm\n' +
+    'Éclairement moyen : ' + calc.ecl.toFixed(0) + ' lx\n' +
+    'Cible : ' + (z.lux||calc.cible) + ' lx\n' +
+    (calc.reste > 0 ? '⚠ Reste : ' + calc.reste + ' à installer\n' : '✓ Conforme\n') +
+    '\n━━━ GARANTIES ━━━\n' +
+    '✓ Actives : ' + actives + '\n' +
+    '⏰ Expirent bientôt : ' + bientot + '\n' +
+    '❌ Expirées : ' + expirees + '\n' +
+    '— Non renseignées : ' + nonRens
+  );
+}
+
+/* ====== GARANTIES ====== */
+function wEnd(l){ const b=l.serv||l.inst; if(!b||!l.gm) return null; const d=new Date(b); d.setMonth(d.getMonth()+ +l.gm); return d; }
+function wSt(l){ const e=wEnd(l); if(!e) return 'non renseignée'; const d=(e-new Date())/86400000;
+  if(d<0) return 'expirée'; if(d<60) return 'expire bientôt'; return 'active'; }
+function nextAttachementNum(p){
+  const y = year(); p.attaches = p.attaches || [];
+  const sameYear = p.attaches.filter(a=>a.year==y);
+  return String(sameYear.length+1).padStart(4,'0');
+}
+function nextInventaireNum(p, codeEndroit){
+  const y = year(); p.inventaires = p.inventaires || [];
+  const sameYear = p.inventaires.filter(i=>i.year==y && i.codeEndroit===codeEndroit);
+  return String(sameYear.length+1).padStart(4,'0');
+}
+
+/* ====== FICHES D'INTERVENTION ====== */
+function listeAttaches(){
+  const p=P(), a=A(), z=Z();
+  p.interventions = p.interventions || [];
+  const filtered = p.interventions.filter(iv=>iv.endroitId===a.id && (!z || iv.zoneId===z.id));
+  const rows = filtered.map(iv=>`<tr>
+    <td><b>${esc(iv.numero)}</b></td>
+    <td>${fd(iv.date)}</td>
+    <td>${esc(iv.objet||'—')}</td>
+    <td>${esc(NATURES[iv.nature]||iv.nature)}</td>
+    <td>${iv.lignes? iv.lignes.length : 0} ligne(s)</td>
+    <td>${esc(iv.demandeur||'—')}</td>
+    <td>
+      <button type="button" class="s sm" onclick="go({p:'${p.id}',v:'doc',docType:'intervention',docId:'${iv.id}'})">Voir</button>
+      ${isIntervenant()?'':`<button type="button" class="danger sm" onclick="delInterv('${iv.id}')">✕</button>`}
+    </td>
+  </tr>`).join('')||`<tr><td colspan="7" class="empty">Aucune fiche d'intervention.</td></tr>`;
+  return `<h2>Fiches d'intervention – ${esc(a.name)}${z?' / '+esc(z.name):''}</h2>
+    <div class="help">Chaque fiche validée crée automatiquement un attachement dans la Trésorerie avec le même numéro.</div>
+    <div class="card"><h3>Créer une fiche d'intervention</h3>
+      <button type="button" onclick="go({p:'${p.id}',a:'${a.id}',z:'${z?.id||''}',v:'newattache'})">+ Nouvelle fiche d'intervention</button>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Fiches existantes</h3>
+      <div class="tw"><table><tr><th>Numéro</th><th>Date</th><th>Objet</th><th>Nature</th><th>Lignes</th><th>Demandeur</th><th></th></tr>${rows}</table></div>
+    </div>`;
+}
+function delInterv(id){
+  const p=P(); if(!confirm('Supprimer cette fiche d\'intervention ? L\'attachement lié sera conservé.')) return;
+  p.interventions=p.interventions.filter(iv=>iv.id!=id); Store.save(); render();
+}
+function newAttacheForm(){
+  const p=P(), a=A(), z=Z();
+  if(!z) return `<p>Veuillez sélectionner une zone pour créer une fiche d'intervention.</p>`;
+  const lums = z.l;
+  const rows = lums.map((l,i)=>`
+    <tr>
+      <td><input type="checkbox" id="sel_${i}" data-lid="${l.id}" onchange="updateIntervAll()"></td>
+      <td><b>${esc(l.code)}</b></td>
+      <td>${esc(l.type)}</td>
+      <td>${esc(l.brand||'—')}</td>
+      <td>${l.watt||0} W</td>
+      <td>${l.flux||0} lm</td>
+      <td>${esc(l.st)}</td>
+      <td>
+        <select id="newtype_${i}" onchange="updateIntervAll()">
+          ${TYPES.map(t=>`<option value="${t}" ${t===l.type?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </td>
+      <td><input type="number" id="qty_${i}" min="0" value="1" style="width:70px" onchange="updateIntervAll()"></td>
+      <td><input id="ref_${i}" placeholder="Réf. produit" style="width:120px"></td>
+    </tr>
+  `).join('') || `<tr><td colspan="10" class="empty">Aucun luminaire dans cette zone.</td></tr>`;
+  const prof = profilActif();
+  return `<h2>Nouvelle fiche d'intervention – ${esc(z.name)}</h2>
+    <div class="help">Sélectionnez les produits concernés, la nature de l'intervention et renseignez le demandeur et les intervenants.</div>
+    <div class="card">
+      <div class="row">
+        <div><label>Nature d'intervention</label>
+          <select id="nat_interv">
+            <option value="remplacement">Remplacement</option>
+            <option value="verification">Vérification</option>
+            <option value="nouvelle_installation">Nouvelle installation</option>
+          </select>
+        </div>
+        <div><label>Date</label><input id="at_date" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+        <div><label>Demandeur du travail</label><input id="demandeur" placeholder="Nom du demandeur"></div>
+        <div><label>Intervenants</label><input id="intervenants" placeholder="Nom(s) des intervenants" value="${prof?((prof.prenom||'')+' '+(prof.nom||'')).trim():''}"></div>
+        <div><label>Objet</label><input id="at_objet" value="Intervention sur luminaires"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Produits de la zone</h3>
+      <div class="tw"><table>
+        <tr><th>Sél.</th><th>Code</th><th>Type actuel</th><th>Marque</th><th>W</th><th>lm</th><th>État</th><th>Nouveau type</th><th>Qté</th><th>Réf. produit</th></tr>
+        ${rows}
+      </table></div>
+      <div class="bar" style="margin-top:14px">
+        <button type="button" onclick="selectAllLums(true)">Tout sélectionner</button>
+        <button type="button" class="s" onclick="selectAllLums(false)">Tout désélectionner</button>
+        <button type="button" class="ok" onclick="validerIntervention()">Valider l'intervention</button>
+        <button type="button" class="s" onclick="back()">Annuler</button>
+      </div>
+      <p style="margin-top:10px"><b>Nombre d'articles sélectionnés :</b> <span id="att_count">0</span></p>
+    </div>`;
+}
+function selectAllLums(v){
+  const z=Z(); if(!z) return;
+  z.l.forEach((l,i)=>{ const cb=$('#sel_'+i); if(cb) cb.checked=v; });
+  updateIntervAll();
+}
+function updateIntervAll(){
+  const z=Z(); if(!z) return;
+  let count=0;
+  z.l.forEach((l,i)=>{
+    const cb=$('#sel_'+i);
+    if(cb && cb.checked) count += (+$('#qty_'+i)?.value||1);
+  });
+  if($('#att_count')) $('#att_count').textContent = count;
+}
+function validerIntervention(){
+  const p=P(), a=A(), z=Z(); if(!p||!a||!z) return;
+  const natInterv = $('#nat_interv').value;
+  const date = $('#at_date').value;
+  const demandeur = $('#demandeur').value.trim();
+  const intervenants = $('#intervenants').value.trim();
+  const objet = $('#at_objet').value.trim()||'Intervention';
+  if(!demandeur) return alert('Le nom du demandeur est obligatoire.');
+  if(!intervenants) return alert('Le nom des intervenants est obligatoire.');
+  const lignes = [];
+  z.l.forEach((l,i)=>{
+    const cb=$('#sel_'+i);
+    if(!cb || !cb.checked) return;
+    const newType = $('#newtype_'+i).value;
+    const qty = +$('#qty_'+i).value||0;
+    const ref = $('#ref_'+i).value.trim();
+    if(qty<=0) return;
+    lignes.push({lumId:l.id, code:l.code, ancienType:l.type, newType, qty, ref, nature:natInterv});
+  });
+  if(!lignes.length) return alert('Sélectionnez au moins un produit.');
+  const num = nextAttachementNum(p);
+  const numeroInterv = 'AT'+num+year();
+  const interv = {
+    id: uid(), numero: numeroInterv, year: year(), num,
+    type: 'intervention',
+    endroitId: a.id, zoneId: z.id, endroitNom: a.name, zoneNom: z.name,
+    date, objet, demandeur, intervenants, nature: natInterv, lignes,
+    createdAt: new Date().toISOString()
+  };
+  p.interventions = p.interventions || [];
+  p.interventions.push(interv);
+  const attLignes = lignes.map(lg=>({
+    lumId: lg.lumId, code: lg.code, ancienType: lg.ancienType,
+    newType: lg.newType, qty: lg.qty,
+    pu: D.params.prixAppareils[lg.newType]||0,
+    pi: D.params.prixInstallation||0,
+    total: lg.qty * ((D.params.prixAppareils[lg.newType]||0) + (D.params.prixInstallation||0))
+  }));
+  const totalHT = attLignes.reduce((s,l)=>s+l.total,0);
+  const tva = totalHT * (D.params.tva/100);
+  const totalTTC = totalHT + tva;
+  const att = {
+    id: uid(), numero: numeroInterv, year: year(), num,
+    type: 'attachement_auto',
+    endroitId: a.id, zoneId: z.id, endroitNom: a.name, zoneNom: z.name,
+    date, objet, tech: intervenants,
+    lignes: attLignes, totalHT, tva, totalTTC,
+    interventionId: interv.id,
+    valide: false,
+    createdAt: new Date().toISOString()
+  };
+  p.attaches = p.attaches || [];
+  p.attaches.push(att);
+  lignes.forEach(lg=>{
+    const lum = z.l.find(x=>x.id===lg.lumId);
+    if(lum){
+      if(natInterv==='remplacement') lum.st = 'remplacé';
+      lum.interventions = lum.interventions || [];
+      lum.interventions.push({
+        id: uid(), date, type: natInterv, tech: intervenants,
+        desc: (NATURES[natInterv]||natInterv)+' '+lg.ancienType+' → '+lg.newType+' (intervention '+numeroInterv+')',
+        coutHT: 0, tva: 0, coutTTC: 0,
+        attacheId: att.id, intervId: interv.id
+      });
+    }
+  });
+  Store.save();
+  alert('Intervention '+numeroInterv+' validée. Attachement créé dans la Trésorerie.');
+  go({p:p.id, v:'doc', docType:'intervention', docId:interv.id});
+}
+
+/* ====== VALIDATION PROJET ====== */
+function validationProjet(){
+  const p=P();
+  const stats = computeStats(p);
+  const statut = p.valide ? '<span class="badge-valid">✓ Validé</span>' : '<span class="badge-pending">Non validé</span>';
+  return `<h2>Validation & calculs – ${esc(p.name)}</h2><p>${statut}</p>
+    <div class="kpi">
+      <div class="card"><span class="lbl">Endroits</span><span class="num">${stats.nbEndroits}</span></div>
+      <div class="card"><span class="lbl">Zones</span><span class="num">${stats.nbZones}</span></div>
+      <div class="card"><span class="lbl">Luminaires</span><span class="num">${stats.nbLums}</span></div>
+      <div class="card"><span class="lbl">Puissance</span><span class="num">${stats.totalW} W</span></div>
+      <div class="card"><span class="lbl">Flux total</span><span class="num">${stats.totalFlux} lm</span></div>
+    </div>
+    <div class="card"><h3>Éclairement par endroit et par zone</h3>
+      ${stats.endroits.map(e=>`
+        <h4 style="margin:14px 0 6px;color:var(--ti)">${esc(e.nom)} (${esc(e.code)})</h4>
+        <div class="tw"><table>
+          <tr><th>Zone</th><th>Surface</th><th>Nb</th><th>Flux</th><th>Éclairement</th><th>Cible</th><th>Reste</th><th>Garanties actives</th><th>Garanties dépassées</th><th>Statut</th></tr>
+          ${e.zones.map(z=>{ const ok=z.ecl>=z.cible*0.9; return `<tr>
+            <td>${esc(z.nom)}</td><td>${z.surface.toFixed(1)} m²</td><td>${z.nbLums}</td>
+            <td>${z.fluxTotal} lm</td><td><b>${z.ecl.toFixed(0)} lx</b></td><td>${z.cible||'—'}</td>
+            <td>${z.reste>0?`<b style="color:#c0392b">${z.reste}</b>`:'—'}</td>
+            <td><span class="tg ok">${z.garActive}</span></td>
+            <td><span class="tg ${z.garDepasse>0?'ko':''}">${z.garDepasse}</span></td>
+            <td><span class="tg ${ok?'ok':'ko'}">${ok?'OK':'Insuffisant'}</span></td></tr>`; }).join('')||'<tr><td colspan="10" class="empty">Aucune zone.</td></tr>'}
+        </table></div>
+      `).join('')||'<p class="empty">Aucun endroit.</p>'}
+    </div>
+    <div class="bar" style="margin-top:14px">
+      ${isIntervenant()?'':'<button type="button" class="ok" onclick="validerProjet(\''+p.id+'\')">'+(p.valide?'Re-valider':'Valider et calculer')+'</button>'}
+      <button type="button" class="s" onclick="printPDF('validation-'+year()+'.pdf')">👁 Aperçu / Imprimer</button>
+      <button type="button" class="s" onclick="go({p:'${p.id}'})">Retour</button>
+    </div>`;
+}
+function computeStats(p){
+  let nbEndroits=0,nbZones=0,nbLums=0,totalW=0,totalFlux=0;
+  const endroits=[]; const gar={active:0,bientot:0,expiree:0,nonRens:0};
+  (p.a||[]).forEach(a=>{
+    nbEndroits++;
+    const zones=[];
+    (a.z||[]).forEach(z=>{
+      nbZones++;
+      let zFlux=0,zW=0,garActive=0,garDepasse=0;
+      (z.l||[]).forEach(l=>{
+        nbLums++;
+        const w=+l.watt||0,f=+l.flux||0; zW+=w; zFlux+=f; totalW+=w; totalFlux+=f;
+        const s=wSt(l);
+        if(s==='active'){ gar.active++; garActive++; }
+        else if(s==='expire bientôt'){ gar.bientot++; garActive++; }
+        else if(s==='expirée'){ gar.expiree++; garDepasse++; }
+        else gar.nonRens++;
+      });
+      const surf=+z.surface||0;
+      const ecl = surf>0 ? (zFlux*0.7*0.8)/surf : 0;
+      const cible = z.lux || 0;
+      const phiUnit = (z.l||[]).length ? zFlux/(z.l||[]).length : 1800;
+      const N = (cible&&phiUnit) ? Math.ceil((cible*surf)/(phiUnit*0.7*0.8)) : 0;
+      const reste = Math.max(0, N-(z.l||[]).length);
+      zones.push({nom:z.name,surface:surf,nbLums:(z.l||[]).length,fluxTotal:zFlux,ecl,cible,reste,garActive,garDepasse});
+    });
+    endroits.push({nom:a.name,code:a.code,zones});
+  });
+  return {nbEndroits,nbZones,nbLums,totalW,totalFlux,endroits,gar};
+}
+function validerProjet(id){
+  const p=D.p.find(x=>x.id==id); if(!p) return;
+  p.valide=true; p.dateValidation=new Date().toISOString();
+  const stats = computeStats(p);
+  p.eclHistory = p.eclHistory || [];
+  let totalEcl=0, count=0;
+  stats.endroits.forEach(e=>e.zones.forEach(z=>{ totalEcl+=z.ecl; count++; }));
+  const eclMoy = count ? totalEcl/count : 0;
+  p.eclHistory.push({date:new Date().toISOString().slice(0,10), ecl:Math.round(eclMoy)});
+  Store.save(); alert('Projet validé.'); render();
+}
+
+/* ====== CALCULATEUR PROJET ====== */
+function calcProjet(){
+  const p=P(); const stats=computeStats(p);
+  return `<h2>Calculateur – ${esc(p.name)}</h2>
+    <div class="card"><h3>Résultats par zone</h3>
+      ${stats.endroits.map(e=>`<h4>${esc(e.nom)}</h4>
+        <div class="tw"><table>
+          <tr><th>Zone</th><th>Surface</th><th>Nb</th><th>Flux</th><th>Éclairement</th><th>Cible</th><th>Reste</th><th>Statut</th></tr>
+          ${e.zones.map(z=>{ const ok=z.ecl>=z.cible*0.9; return `<tr>
+            <td>${esc(z.nom)}</td><td>${z.surface.toFixed(1)} m²</td><td>${z.nbLums}</td>
+            <td>${z.fluxTotal} lm</td><td><b>${z.ecl.toFixed(0)} lx</b></td><td>${z.cible||'—'}</td>
+            <td>${z.reste>0?`<b style="color:#c0392b">${z.reste}</b>`:'—'}</td>
+            <td><span class="tg ${ok?'ok':'ko'}">${ok?'OK':'Insuffisant'}</span></td></tr>`; }).join('')||'<tr><td colspan="8" class="empty">Aucune zone.</td></tr>'}
+        </table></div>
+      `).join('')}
+    </div>`;
+}
+
+/* ====== DOCUMENTS ====== */
+function docHeader(type, ref, date){
+  const imp = D.params.impression || {};
+  if(imp.afficherEntete === false) return '';
+  const e = D.params.entreprise;
+  const p = P();
+  const c = D.cl.find(x=>x.id==p.cid) || {name:p.client};
+  return `<div class="doc-header">
+    <div class="bloc"><h4>Entreprise prestataire</h4>
+      <div class="nom"><span class="logo-doc">${esc(e.nom?.[0]||'P')}</span>${esc(e.nom||'PROLUX')}</div>
+      <div class="ligne">${esc(e.adresse||'—')}<br>Tél : ${esc(e.tel||'—')}<br>Email : ${esc(e.email||'—')}<br>NIF : ${esc(e.nif||'—')} · RC : ${esc(e.rc||'—')}</div>
+    </div>
+    <div class="bloc"><h4>Client</h4>
+      <div class="nom">${esc(c.name||p.client)}</div>
+      <div class="ligne">${esc(c.addr||p.addr||'—')}<br>Tél : ${esc(c.tel||p.tel||'—')}<br>Email : ${esc(c.email||'—')}<br>NIF : ${esc(c.nif||'—')}</div>
+    </div>
+  </div>
+  <div class="doc-title-row">
+    <div class="doc-title">${esc(type)}</div>
+  </div>
+  <div class="doc-meta">
+    <span><b>Référence :</b> ${esc(ref)}</span>
+    <span><b>Projet :</b> ${esc(p.name)}</span>
+    <span><b>Date :</b> ${fd(date)}</span>
+  </div>`;
+}
+function docSignatures(){
+  const imp = D.params.impression || {};
+  if(imp.afficherSignatures === false) return '';
+  const prof = profilActif();
+  const client = D.cl.find(x=>x.id==P().cid) || {name:P().client};
+  return `<div class="doc-sign">
+    <div class="sign-block">
+      <div class="label">Signature prestataire</div>
+      ${prof&&prof.photo?`<img class="photo" src="${prof.photo}" alt="">`:''}
+      <div class="name">${prof?esc((prof.prenom||'')+' '+(prof.nom||'')):'—'}</div>
+      <div class="role">${prof?esc(prof.role):''}${prof&&prof.mobile?' · '+esc(prof.mobile):''}</div>
+      <div style="margin-top:20px;border-top:1px dashed #999;padding-top:4px;font-size:10px">Cachet et signature</div>
+    </div>
+    <div class="sign-block">
+      <div class="label">Signature client</div>
+      <div class="name">${esc(client.name||'—')}</div>
+      <div class="role">${esc(client.contact||'')}</div>
+      <div style="margin-top:20px;border-top:1px dashed #999;padding-top:4px;font-size:10px">Cachet et signature</div>
+    </div>
+  </div>`;
+}
+function docFooter(type, ref){
+  const imp = D.params.impression || {};
+  let footer = '';
+  if(imp.afficherFooter !== false){
+    footer = `<div class="doc-footer">
+      <span>${esc(type)} · ${esc(ref)}</span>
+      <span>Généré par PROLUX – TECHNITOP le ${fd(new Date())}</span>
+    </div>`;
+  }
+  return footer + docSignatures();
+}
+
+/* ====== APERÇU PROFESSIONNEL (ROBUSTE) ====== */
+function printPreview(filename){
+  const main = document.querySelector('main');
+  if(!main){ alert('Contenu introuvable.'); return; }
+  
+  const imp = D.params.impression || defaultParams().impression;
+  const taille = imp.taillePolice || 'normale';
+  const tailleMap = {'tres_petit':'8px','petit':'9px','normale':'10px','grand':'11px'};
+  const fontSize = tailleMap[taille] || '10px';
+  const bw = imp.noirEtBlanc !== false;
+  const orientation = imp.orientation || 'portrait';
+  const margeMm = imp.margeMm || 10;
+  const afficherGraphiques = imp.afficherGraphiques === true;
+  const afficherTotaux = imp.afficherTotaux !== false;
+  const compacter = imp.compacter !== false;
+  
+  // Cloner le main
+  const clone = main.cloneNode(true);
+  
+  // === NETTOYAGE AGRESSIF ===
+  // Retirer TOUS les éléments interactifs
+  clone.querySelectorAll('.no-print, button, .bar, .period-box, .help, .bc-alert, .limited-notice, .tabs, .filters, .tile, nav, header, input, select, textarea').forEach(el=>el.remove());
+  
+  // Retirer les colonnes "Actions" (dernière colonne des tableaux contenant des boutons)
+  clone.querySelectorAll('table').forEach(table=>{
+    const headers = Array.from(table.querySelectorAll('th'));
+    const actionsIdx = headers.findIndex(th=>/action/i.test(th.textContent));
+    if(actionsIdx >= 0){
+      table.querySelectorAll('tr').forEach(tr=>{
+        const cells = tr.querySelectorAll('td, th');
+        if(cells[actionsIdx]) cells[actionsIdx].remove();
+      });
+    }
+  });
+  
+  // Si graphiques désactivés → retirer les chart-box
+  if(!afficherGraphiques){
+    clone.querySelectorAll('.chart-box').forEach(el=>el.remove());
+  }
+  
+  // Si totaux désactivés → retirer les lignes de totaux
+  if(!afficherTotaux){
+    clone.querySelectorAll('.kpi').forEach(el=>{
+      if(/total|tva|ttc/i.test(el.textContent)) el.remove();
+    });
+  }
+  
+  // Retirer les blocs spécifiques non nécessaires
+  clone.querySelectorAll('.card').forEach(card=>{
+    if(/créer un bon de commande|créer un client|créer un projet/i.test(card.textContent) && card.querySelector('form, input, select')){
+      card.remove();
+    }
+  });
+  
+  // Dimensions utiles
+  const a4W = orientation === 'landscape' ? 297 : 210;
+  const a4H = orientation === 'landscape' ? 210 : 297;
+  const utileW = a4W - 2*margeMm;
+  const utileH = a4H - 2*margeMm;
+  
+  // Overlay
+  const overlay = document.createElement('div');
+  overlay.id = 'preview-overlay';
+  overlay.style.cssText = `position:fixed;inset:0;background:#444;z-index:10001;overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;`;
+  
+  // Toolbar
+  const toolbar = document.createElement('div');
+  toolbar.style.cssText = `position:sticky;top:0;background:#fff;padding:12px 20px;border-radius:12px;margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:10002;width:100%;max-width:${a4W}mm;justify-content:center;align-items:center;`;
+  toolbar.innerHTML = `
+    <b style="color:#0b2a5b;margin-right:auto">👁 Aperçu impression</b>
+    <span style="color:#666;font-size:12px">${orientation} · ${taille} · ${bw?'N&B':'Couleurs'} · ${margeMm}mm</span>
+    <button type="button" onclick="document.getElementById('preview-overlay').remove()" style="background:#dfe8f7;color:#0b2a5b;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600">✕ Fermer</button>
+    <button type="button" onclick="downloadPreviewPDF('${filename||'document.pdf'}')" style="background:#1e8449;color:#fff;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600">📥 Télécharger PDF</button>
+  `;
+  overlay.appendChild(toolbar);
+  
+  // Page A4 simulée avec marges
+  const a4 = document.createElement('div');
+  a4.id = 'preview-a4';
+  a4.style.cssText = `background:#fff;width:${a4W}mm;min-height:${a4H}mm;padding:${margeMm}mm;box-shadow:0 8px 32px rgba(0,0,0,.6);border-radius:2px;font-family:system-ui,Arial,sans-serif;color:#000;font-size:${fontSize};overflow:hidden;position:relative;${bw?'filter:grayscale(100%)':''}`;
+  
+  // Contenu
+  const content = document.createElement('div');
+  content.style.cssText = `width:100%;${compacter?'line-height:1.2':''}`;
+  content.appendChild(clone);
+  a4.appendChild(content);
+  
+  // Appliquer les styles d'impression
+  a4.querySelectorAll('table').forEach(t=>{ t.style.fontSize = fontSize; t.style.minWidth = 'auto'; t.style.width = '100%'; t.style.color = '#000'; t.style.background = '#fff'; });
+  a4.querySelectorAll('td, th').forEach(c=>{ c.style.padding = compacter?'2px 4px':'4px 6px'; c.style.fontSize = fontSize; c.style.color = '#000'; c.style.wordBreak = 'break-word'; });
+  a4.querySelectorAll('th').forEach(th=>{ th.style.background = bw?'#e0e0e0':'#dfe8f7'; th.style.fontWeight = '700'; });
+  a4.querySelectorAll('h2').forEach(h=>{ h.style.fontSize = 'calc(' + fontSize + ' + 4px)'; h.style.color = '#000'; h.style.margin = '6px 0'; });
+  a4.querySelectorAll('h3').forEach(h=>{ h.style.fontSize = 'calc(' + fontSize + ' + 2px)'; h.style.color = '#000'; h.style.margin = '6px 0'; });
+  a4.querySelectorAll('h4').forEach(h=>{ h.style.fontSize = 'calc(' + fontSize + ' + 1px)'; h.style.color = '#000'; h.style.margin = '4px 0'; });
+  a4.querySelectorAll('.kpi .num').forEach(n=>{ n.style.fontSize = 'calc(' + fontSize + ' + 4px)'; n.style.color = '#000'; });
+  a4.querySelectorAll('.kpi .lbl').forEach(l=>{ l.style.fontSize = fontSize; });
+  a4.querySelectorAll('.kpi').forEach(k=>{ k.style.gridTemplateColumns = 'repeat(auto-fit,minmax(120px,1fr))'; k.style.margin = '6px 0'; });
+  a4.querySelectorAll('.card, .chart-box').forEach(c=>{ c.style.borderColor = bw?'#000':'#0b2a5b'; c.style.background = '#fff'; c.style.padding = compacter?'6px':'10px'; c.style.marginBottom = compacter?'6px':'10px'; c.style.pageBreakInside = 'avoid'; });
+  a4.querySelectorAll('.calc-result, .alert-insuf, .alert-suf').forEach(c=>{ c.style.background = bw?'#f0f0f0':'#dfe8f7'; c.style.color = '#000'; c.style.padding = compacter?'6px':'10px'; });
+  a4.querySelectorAll('.doc-header').forEach(d=>{ d.style.pageBreakInside = 'avoid'; });
+  a4.querySelectorAll('.doc-sign').forEach(d=>{ d.style.pageBreakInside = 'avoid'; });
+  a4.querySelectorAll('.chart-box').forEach(d=>{ d.style.pageBreakInside = 'avoid'; });
+  a4.querySelectorAll('.doc-title').forEach(t=>{ t.style.color = '#000'; });
+  a4.querySelectorAll('.nom').forEach(t=>{ t.style.color = '#000'; });
+  
+  // Forcer noir si N&B
+  if(bw){
+    a4.querySelectorAll('*').forEach(el=>{
+      if(el.style && el.style.color && el.style.color !== '#000' && el.style.color !== 'rgb(0, 0, 0)') el.style.color = '#000';
+    });
+  }
+  
+  overlay.appendChild(a4);
+  document.body.appendChild(overlay);
+  
+  // Calculer le nombre de pages
+  setTimeout(()=>{
+    const contentH = content.scrollHeight;
+    const utileHpx = utileH * 3.7795275591;
+    const nbPages = Math.max(1, Math.ceil(contentH / utileHpx));
+    const info = toolbar.querySelector('span');
+    if(info) info.textContent = `${orientation} · ${taille} · ${bw?'N&B':'Couleurs'} · ${margeMm}mm · ${nbPages} page(s)`;
+  }, 200);
+}
+
+/* ====== TÉLÉCHARGER PDF ====== */
+async function downloadPreviewPDF(filename){
+  const a4 = document.getElementById('preview-a4');
+  if(!a4){ alert('Aperçu introuvable.'); return; }
+  try{
+    const imp = D.params.impression || defaultParams().impression;
+    const orientation = imp.orientation === 'landscape' ? 'l' : 'p';
+    const margeMm = imp.margeMm || 10;
+    const bw = imp.noirEtBlanc !== false;
+    
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF(orientation, 'mm', 'a4');
+    const pdfW = pdf.internal.pageSize.getWidth();
+    const pdfH = pdf.internal.pageSize.getHeight();
+    
+    // Rendre le HTML en canvas
+    const canvas = await html2canvas(a4, {
+      scale: 2.5,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false,
+      windowWidth: a4.scrollWidth,
+      windowHeight: a4.scrollHeight
+    });
+    
+    const imgW = pdfW - 2*margeMm;
+    const availableH = pdfH - 2*margeMm;
+    const imgH = (canvas.height * imgW) / canvas.width;
+    
+    // Nombre de pages nécessaires
+    const nbPages = Math.ceil(imgH / availableH);
+    
+    // Pour chaque page, découper la portion correspondante du canvas
+    for(let page = 0; page < nbPages; page++){
+      if(page > 0) pdf.addPage();
+      
+      const srcY = (canvas.height / nbPages) * page;
+      const srcH = canvas.height / nbPages;
+      
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = srcH;
+      const ctx = pageCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+      ctx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, 0, canvas.width, srcH);
+      
+      if(bw){
+        // Convertir en niveaux de gris
+        const imgData = ctx.getImageData(0, 0, pageCanvas.width, pageCanvas.height);
+        const d = imgData.data;
+        for(let i=0; i<d.length; i+=4){
+          const gray = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+          d[i] = d[i+1] = d[i+2] = gray;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+      
+      const pageData = pageCanvas.toDataURL('image/jpeg', 0.92);
+      const pageImgH = (srcH * imgW) / canvas.width;
+      
+      pdf.addImage(pageData, 'JPEG', margeMm, margeMm, imgW, pageImgH);
+    }
+    
+    pdf.save(filename || 'document.pdf');
+    document.getElementById('preview-overlay').remove();
+    
+    const t = document.createElement('div');
+    t.id = 'pdf-toast';
+    t.textContent = '✅ PDF généré : ' + (filename || 'document.pdf') + ' (' + nbPages + ' page(s))';
+    document.body.appendChild(t);
+    setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, 3000);
+  }catch(e){
+    console.error('Erreur PDF:', e);
+    alert('Erreur PDF : ' + e.message);
+  }
+}
+
+/* ====== PDF PRINCIPAL ====== */
+async function printPDF(filename){
+  printPreview(filename);
+}
+
+/* ====== IMPRIMER UNE ZONE ====== */
+async function printZone(){
+  const p=P(), a=A(), z=Z();
+  if(!z) return;
+  const calc = calcZoneEcl(z);
+  const garanties = z.l.map(l=>wSt(l));
+  const actives = garanties.filter(g=>g==='active').length;
+  const bientot = garanties.filter(g=>g==='expire bientôt').length;
+  const expirees = garanties.filter(g=>g==='expirée').length;
+  const ref = 'ZONE-'+a.code+'-'+z.name.replace(/\s+/g,'').toUpperCase()+'-'+year();
+  const html = `
+    <div id="zone-print-temp" style="position:fixed;top:-99999px;left:0;width:190mm;background:#fff;padding:0;font-family:system-ui;color:#000;font-size:11px">
+      ${docHeader('Fiche Zone – '+z.name, ref, new Date())}
+      <h3 style="margin:14px 0 6px">Informations générales</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px">
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600;width:40%">Endroit</td><td style="border:1px solid #999;padding:6px">${esc(a.name)} (${esc(a.code)})</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Zone</td><td style="border:1px solid #999;padding:6px">${esc(z.name)}</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Surface</td><td style="border:1px solid #999;padding:6px">${(z.surface||0).toFixed(1)} m²</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Dimensions</td><td style="border:1px solid #999;padding:6px">L=${z.L||0}m × l=${z.W||0}m × H=${z.H||0}m</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Luminaires installés</td><td style="border:1px solid #999;padding:6px">${z.l.length}</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Luminaires requis (norme)</td><td style="border:1px solid #999;padding:6px">${calc.N}</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Flux total</td><td style="border:1px solid #999;padding:6px">${calc.phiTotal} lm</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Éclairement moyen</td><td style="border:1px solid #999;padding:6px;font-weight:700">${calc.ecl.toFixed(0)} lx</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Cible</td><td style="border:1px solid #999;padding:6px">${z.lux||calc.cible} lx</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;background:#f0f4fa;font-weight:600">Statut</td><td style="border:1px solid #999;padding:6px;font-weight:700">${calc.ecl >= z.lux*0.9 ? '✓ Conforme' : '⚠ Insuffisant ('+calc.reste+' à installer)'}</td></tr>
+      </table>
+      <h3 style="margin:14px 0 6px">Garanties</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px">
+        <tr><td style="border:1px solid #999;padding:6px;font-weight:600">✓ Actives</td><td style="border:1px solid #999;padding:6px;font-weight:700">${actives}</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;font-weight:600">⏰ Expirent bientôt</td><td style="border:1px solid #999;padding:6px;font-weight:700">${bientot}</td></tr>
+        <tr><td style="border:1px solid #999;padding:6px;font-weight:600">❌ Expirées</td><td style="border:1px solid #999;padding:6px;font-weight:700">${expirees}</td></tr>
+      </table>
+      <h3 style="margin:14px 0 6px">Détail des luminaires</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:9px">
+        <tr style="background:#333;color:#fff"><th style="border:1px solid #999;padding:4px">Code</th><th style="border:1px solid #999;padding:4px">Type</th><th style="border:1px solid #999;padding:4px">Marque</th><th style="border:1px solid #999;padding:4px">W</th><th style="border:1px solid #999;padding:4px">lm</th><th style="border:1px solid #999;padding:4px">Installé</th><th style="border:1px solid #999;padding:4px">Fin garantie</th><th style="border:1px solid #999;padding:4px">Garantie</th><th style="border:1px solid #999;padding:4px">État</th></tr>
+        ${z.l.map(l=>`<tr><td style="border:1px solid #999;padding:4px">${esc(l.code)}</td><td style="border:1px solid #999;padding:4px">${esc(l.type)}</td><td style="border:1px solid #999;padding:4px">${esc(l.brand||'—')}</td><td style="border:1px solid #999;padding:4px">${l.watt||0}</td><td style="border:1px solid #999;padding:4px">${l.flux||0}</td><td style="border:1px solid #999;padding:4px">${fd(l.inst)}</td><td style="border:1px solid #999;padding:4px">${fd(wEnd(l))}</td><td style="border:1px solid #999;padding:4px">${wSt(l)}</td><td style="border:1px solid #999;padding:4px">${esc(l.st)}</td></tr>`).join('')||'<tr><td colspan="9" style="border:1px solid #999;padding:6px;text-align:center">Aucun luminaire</td></tr>'}
+      </table>
+      ${docFooter('Fiche Zone', ref)}
+    </div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+  await new Promise(r=>setTimeout(r,200));
+  showPreviewFromElement('zone-print-temp', 'zone-'+a.code+'-'+z.name.replace(/\s+/g,'')+'-'+year()+'.pdf');
+  setTimeout(()=>{
+    const el = document.getElementById('zone-print-temp');
+    if(el) el.remove();
+  }, 1000);
+}
+function showPreviewFromElement(elementId, filename){
+  const el = document.getElementById(elementId);
+  if(!el){ alert('Élément introuvable.'); return; }
+  const imp = D.params.impression || defaultParams().impression;
+  const taille = imp.taillePolice || 'normale';
+  const tailleMap = {'tres_petit':'8px','petit':'9px','normale':'10px','grand':'11px'};
+  const fontSize = tailleMap[taille] || '10px';
+  const bw = imp.noirEtBlanc !== false;
+  const orientation = imp.orientation || 'portrait';
+  const margeMm = imp.margeMm || 10;
+  
+  const a4W = orientation === 'landscape' ? 297 : 210;
+  const a4H = orientation === 'landscape' ? 210 : 297;
+  
+  const overlay = document.createElement('div');
+  overlay.id = 'preview-overlay';
+  overlay.style.cssText = `position:fixed;inset:0;background:#444;z-index:10001;overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;`;
+  const toolbar = document.createElement('div');
+  toolbar.style.cssText = `position:sticky;top:0;background:#fff;padding:12px 20px;border-radius:12px;margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:10002;width:100%;max-width:${a4W}mm;justify-content:center;align-items:center;`;
+  toolbar.innerHTML = `
+    <b style="color:#0b2a5b;margin-right:auto">👁 Aperçu impression</b>
+    <span style="color:#666;font-size:12px">${orientation} · ${taille} · ${bw?'N&B':'Couleurs'} · ${margeMm}mm</span>
+    <button type="button" onclick="document.getElementById('preview-overlay').remove()" style="background:#dfe8f7;color:#0b2a5b;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600">✕ Fermer</button>
+    <button type="button" onclick="downloadPreviewPDF('${filename}')" style="background:#1e8449;color:#fff;padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600">📥 Télécharger PDF</button>
+  `;
+  overlay.appendChild(toolbar);
+  const a4 = document.createElement('div');
+  a4.id = 'preview-a4';
+  a4.style.cssText = `background:#fff;width:${a4W}mm;min-height:${a4H}mm;padding:${margeMm}mm;box-shadow:0 8px 32px rgba(0,0,0,.6);border-radius:2px;font-family:system-ui,Arial,sans-serif;color:#000;font-size:${fontSize};overflow:hidden;${bw?'filter:grayscale(100%)':''}`;
+  a4.innerHTML = el.innerHTML;
+  a4.querySelectorAll('td, th').forEach(c=>{ c.style.color = '#000'; });
+  a4.querySelectorAll('h2, h3, h4, .nom, .doc-title').forEach(c=>{ c.style.color = '#000'; });
+  overlay.appendChild(a4);
+  document.body.appendChild(overlay);
+}
+
+/* ====== DOCUMENTS INTERVENTION/ATTACHEMENT/BC/FACTURE ====== */
+function docIntervention(interv){
+  const rows = (interv.lignes||[]).map(l=>`<tr>
+    <td>${esc(l.code)}</td><td>${esc(l.ancienType)}</td><td>${esc(l.newType)}</td>
+    <td>${l.qty}</td><td>${esc(l.ref||'—')}</td><td>${esc(NATURES[l.nature]||l.nature)}</td>
+  </tr>`).join('')||'<tr><td colspan="6" class="empty">Aucune ligne.</td></tr>';
+  const natLabel = NATURES[interv.nature] || interv.nature;
+  return `${docHeader('Fiche d\'intervention N°: '+interv.numero, interv.numero, interv.date)}
+    <p><b>Endroit :</b> ${esc(interv.endroitNom)} · <b>Zone :</b> ${esc(interv.zoneNom)}</p>
+    <p><b>Nature d'intervention :</b> ${esc(natLabel)}</p>
+    <p><b>Objet :</b> ${esc(interv.objet)}</p>
+    <p><b>Demandeur du travail :</b> ${esc(interv.demandeur||'—')}</p>
+    <p><b>Intervenants :</b> ${esc(interv.intervenants||'—')}</p>
+    <div class="tw"><table>
+      <tr><th>Code</th><th>Type actuel</th><th>Nouveau type</th><th>Qté</th><th>Réf. produit</th><th>Nature</th></tr>
+      ${rows}
+    </table></div>
+    <p style="margin-top:14px"><b>Nombre total d'articles :</b> ${(interv.lignes||[]).reduce((s,l)=>s+(l.qty||0),0)}</p>
+    ${docFooter('Fiche d\'intervention '+interv.numero, interv.numero)}`;
+}
+function docAttachement(att){
+  const rows = (att.lignes||[]).map(l=>`<tr>
+    <td>${esc(l.code)}</td><td>${esc(l.ancienType)}</td><td>${esc(l.newType)}</td>
+    <td>${l.qty}</td><td>${money(l.pu)}</td><td>${money(l.pi||0)}</td><td>${money(l.total)}</td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">Aucune ligne.</td></tr>';
+  return `${docHeader('Attachement N°: '+att.numero, att.numero, att.date)}
+    <p><b>Endroit :</b> ${esc(att.endroitNom)} · <b>Zone :</b> ${esc(att.zoneNom)} · <b>Technicien :</b> ${esc(att.tech||'—')}</p>
+    <p><b>Objet :</b> ${esc(att.objet)}</p>
+    <p><b>Statut :</b> ${att.valide?'✓ Validé':'En attente'}</p>
+    ${att.interventionId?'<p><span class="tg">Créé depuis une fiche d\'intervention</span></p>':''}
+    <div class="tw"><table>
+      <tr><th>Code luminaire</th><th>Ancien type</th><th>Nouveau type</th><th>Qté</th><th>Prix appareil</th><th>Prix installation</th><th>Total</th></tr>
+      ${rows}
+    </table></div>
+    <div style="margin-top:14px;text-align:right">
+      <p><b>Total HT :</b> ${money(att.totalHT)} ${D.params.devise}</p>
+      <p><b>TVA (${D.params.tva}%) :</b> ${money(att.tva)} ${D.params.devise}</p>
+      <p><b>Total TTC :</b> ${money(att.totalTTC)} ${D.params.devise}</p>
+    </div>
+    ${docFooter('Attachement '+att.numero, att.numero)}`;
+}
+function docBC(bc){
+  return `${docHeader('Bon de commande '+bc.numero, bc.numero, bc.date)}
+    <p><b>Fournisseur :</b> ${esc(bc.fournisseur||'—')}</p>
+    <p><b>Statut :</b> ${esc(bc.statut||'—')}</p>
+    ${bc.numeroFacture?`<p><b>N° facture :</b> ${esc(bc.numeroFacture)} · <b>Date facture :</b> ${fd(bc.dateFacture)}</p>`:''}
+    <div style="margin-top:14px;text-align:right">
+      <p><b>Montant :</b> ${money(bc.montant)} ${D.params.devise}</p>
+    </div>
+    ${docFooter('Bon de commande '+bc.numero, bc.numero)}`;
+}
+function docFacture(bc){
+  return `${docHeader('Facture '+bc.numeroFacture, bc.numeroFacture, bc.dateFacture)}
+    <p><b>Bon de commande lié :</b> ${esc(bc.numero)}</p>
+    <p><b>Fournisseur :</b> ${esc(bc.fournisseur||'—')}</p>
+    <p><b>Statut :</b> ${esc(bc.statut)}</p>
+    <div style="margin-top:14px;text-align:right">
+      <p><b>Montant :</b> ${money(bc.montant)} ${D.params.devise}</p>
+    </div>
+    ${docFooter('Facture '+bc.numeroFacture, bc.numeroFacture)}`;
+}
+function docPrint(){
+  const p=P();
+  const docType = S.docType;
+  const docId = S.docId;
+  if(docType==='intervention'){
+    const interv = (p.interventions||[]).find(a=>a.id===docId);
+    if(!interv) return '<p>Fiche d\'intervention introuvable.</p>';
+    return `<div class="no-print bar">
+      <button type="button" onclick="printPDF('intervention-${esc(interv.numero)}.pdf')">👁 Aperçu / Imprimer</button>
+      <button type="button" class="s" onclick="back()">Retour</button>
+    </div>${docIntervention(interv)}`;
+  }
+  if(docType==='attachement'){
+    const att = (p.attaches||[]).find(a=>a.id===docId);
+    if(!att) return '<p>Attachement introuvable.</p>';
+    return `<div class="no-print bar">
+      <button type="button" onclick="printPDF('attachement-${esc(att.numero)}.pdf')">👁 Aperçu / Imprimer</button>
+      <button type="button" class="s" onclick="back()">Retour</button>
+    </div>${docAttachement(att)}`;
+  }
+  if(docType==='bc'){
+    const bc = (p.bc||[]).find(b=>b.id===docId);
+    if(!bc) return '<p>Bon de commande introuvable.</p>';
+    return `<div class="no-print bar">
+      <button type="button" onclick="printPDF('bc-${esc(bc.numero)}.pdf')">👁 Aperçu / Imprimer</button>
+      <button type="button" class="s" onclick="back()">Retour</button>
+    </div>${docBC(bc)}`;
+  }
+  if(docType==='facture'){
+    const bc = (p.bc||[]).find(b=>b.id===docId);
+    if(!bc || !bc.numeroFacture) return '<p>Facture introuvable.</p>';
+    return `<div class="no-print bar">
+      <button type="button" onclick="printPDF('facture-${esc(bc.numeroFacture)}.pdf')">👁 Aperçu / Imprimer</button>
+      <button type="button" class="s" onclick="back()">Retour</button>
+    </div>${docFacture(bc)}`;
+  }
+  return '<p>Type de document inconnu.</p>';
+}
+
+/* ====== INVENTAIRE ====== */
+function inventaire(){
+  const p=P(); const a=A(); const z=Z();
+  const from = S.from || '';
+  const to = S.to || '';
+  const num = nextInventaireNum(p, a ? a.code : 'ALL');
+  const ref = a ? `INV${a.code}${num}-${year()}` : `INVALL${num}-${year()}`;
+  const lums = [];
+  if(a){
+    if(z){ z.l.forEach(l=>{ if(inRange(l.inst, from, to)) lums.push({...l, endroit:a.name, zone:z.name}); }); }
+    else { a.z.forEach(zz=>zz.l.forEach(l=>{ if(inRange(l.inst, from, to)) lums.push({...l, endroit:a.name, zone:zz.name}); })); }
+  } else {
+    p.a.forEach(aa=>aa.z.forEach(zz=>zz.l.forEach(l=>{ if(inRange(l.inst, from, to)) lums.push({...l, endroit:aa.name, zone:zz.name}); })));
+  }
+  const rows = lums.map(l=>`<tr>
+    <td>${esc(l.code)}</td><td>${esc(l.endroit||'—')}</td><td>${esc(l.zone||'—')}</td>
+    <td>${esc(l.type)}</td><td>${esc(l.brand||'—')}</td>
+    <td>${l.watt||0} W</td><td>${l.flux||0} lm</td><td>${l.tubes||'—'}</td>
+    <td>${fd(l.inst)}</td><td>${fd(l.serv)}</td><td>${fd(wEnd(l))}</td>
+    <td>${esc(l.st)}</td></tr>`).join('')||'<tr><td colspan="12" class="empty">Aucun luminaire sur cette période.</td></tr>';
+  return `<div class="no-print bar"><button type="button" onclick="printPDF('inventaire-${year()}.pdf')">👁 Aperçu / Imprimer</button>
+    <button type="button" class="s" onclick="back()">Retour</button></div>
+    <div class="period-box no-print">
+      <h4>Période d'installation</h4>
+      <div class="row">
+        <div><label>Du</label><input id="inv_from" type="date" value="${from}"></div>
+        <div><label>Au</label><input id="inv_to" type="date" value="${to}"></div>
+        <div style="align-self:end"><button type="button" onclick="S.from=document.getElementById('inv_from').value;S.to=document.getElementById('inv_to').value;render()">Filtrer</button></div>
+      </div>
+    </div>
+    ${docHeader('Inventaire', ref, new Date())}
+    ${a?`<p><b>Endroit :</b> ${esc(a.name)} (${esc(a.code)})${z?' · <b>Zone :</b> '+esc(z.name):''}</p>`:'<p><b>Tout le projet</b></p>'}
+    <p><b>Période :</b> ${from?fd(from):'début'} → ${to?fd(to):'aujourd\'hui'} · <b>Luminaires :</b> ${lums.length}</p>
+    <div class="tw"><table>
+      <tr><th>Code</th><th>Endroit</th><th>Zone</th><th>Type</th><th>Marque</th><th>W</th><th>lm</th><th>Tubes</th><th>Installé</th><th>Mise en service</th><th>Fin garantie</th><th>État</th></tr>
+      ${rows}
+    </table></div>
+    ${docFooter('Inventaire', ref)}`;
+}
+
+/* ====== TRÉSORERIE v18 (numéro TR + retrait formulaire BC impression) ====== */
+function tresorerie(){
+  const p=P();
+  const from = S.from || '';
+  const to = S.to || '';
+  const ref = 'TR' + dateDDMMYYYY();
+  const atts = (p.attaches||[]).filter(a=>inRange(a.date, from, to));
+  const bcTotal = (p.bc||[]).filter(b=>inRange(b.date, from, to)).reduce((s,b)=>s+(b.montant||0),0);
+  const attValides = atts.filter(a=>a.valide).reduce((s,a)=>s+(a.totalTTC||0),0);
+  const seuil = D.params.seuilBC || 100000;
+  const restant = attValides - bcTotal;
+  
+  const attRows = atts.map(at=>{
+    const statut = at.valide ? '<span class="tg ok">✓ Validé</span>' : '<span class="tg warn">En attente</span>';
+    return `<tr>
+      <td><b>${esc(at.numero)}</b>${at.interventionId?' <span class="tg">Interv.</span>':''}</td>
+      <td>${fd(at.date)}</td>
+      <td>${esc(at.endroitNom||'—')}</td>
+      <td>${esc(at.zoneNom||'—')}</td>
+      <td>${at.lignes? at.lignes.length : 0}</td>
+      <td>${money(at.totalHT)}</td>
+      <td>${money(at.totalTTC)}</td>
+      <td>${statut}</td>
+      <td class="no-print">
+        <button type="button" class="s sm" onclick="go({p:'${p.id}',v:'doc',docType:'attachement',docId:'${at.id}'})">Voir</button>
+        ${isIntervenant()?'':`<button type="button" class="s sm" onclick="modifierAttachement('${at.id}')">Modifier</button>`}
+        ${!at.valide&&!isIntervenant()?`<button type="button" class="ok sm" onclick="validerAttachement('${at.id}')">Valider</button>`:''}
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="9" class="empty">Aucun attachement sur cette période.</td></tr>';
+  
+  p.bc = p.bc || [];
+  const bcsFiltered = p.bc.filter(b=>inRange(b.date, from, to));
+  const bcRows = bcsFiltered.map(b=>`<tr>
+    <td><b>${esc(b.numero)}</b></td>
+    <td>${fd(b.date)}</td>
+    <td>${esc(b.fournisseur||'—')}</td>
+    <td>${money(b.montant)} ${D.params.devise}</td>
+    <td><span class="tg ${b.statut==='payé'?'ok':b.statut==='facturé'?'warn':''}">${esc(b.statut||'—')}</span></td>
+    <td>${esc(b.numeroFacture||'—')}</td>
+    <td>${fd(b.dateFacture)}</td>
+    <td class="no-print">
+      ${b.statut!=='payé'&&b.statut!=='facturé'&&!isIntervenant()?`<button type="button" class="ok sm" onclick="validerPaiement('${b.id}')">Payer</button>`:''}
+      ${b.statut==='payé'&&!isIntervenant()?`<button type="button" class="warn sm" onclick="validerFacture('${b.id}')">Facturer</button>`:''}
+      <button type="button" class="s sm" onclick="go({p:'${p.id}',v:'doc',docType:'bc',docId:'${b.id}'})">Voir</button>
+      ${isIntervenant()?'':`<button type="button" class="danger sm" onclick="delBC('${b.id}')">✕</button>`}
+    </td>
+  </tr>`).join('')||'<tr><td colspan="8" class="empty">Aucun bon de commande sur cette période.</td></tr>';
+  
+  const factures = bcsFiltered.filter(b=>b.statut==='facturé' && b.numeroFacture);
+  const factRows = factures.map(b=>`<tr>
+    <td>${esc(b.numeroFacture)}</td>
+    <td>${fd(b.dateFacture)}</td>
+    <td>${esc(b.numero)}</td>
+    <td>${esc(b.fournisseur||'—')}</td>
+    <td>${money(b.montant)}</td>
+    <td class="no-print"><button type="button" class="s sm" onclick="go({p:'${p.id}',v:'doc',docType:'facture',docId:'${b.id}'})">Voir</button></td>
+  </tr>`).join('')||'<tr><td colspan="6" class="empty">Aucune facture sur cette période.</td></tr>';
+  
+  return `<div class="no-print bar">
+    <button type="button" onclick="printPDF('tresorerie-${ref}.pdf')">👁 Aperçu / Imprimer</button>
+    <button type="button" class="s" onclick="back()">Retour</button></div>
+    <div class="period-box no-print">
+      <h4>Période</h4>
+      <div class="row">
+        <div><label>Du</label><input id="tr_from" type="date" value="${from}"></div>
+        <div><label>Au</label><input id="tr_to" type="date" value="${to}"></div>
+        <div style="align-self:end"><button type="button" onclick="S.from=document.getElementById('tr_from').value;S.to=document.getElementById('tr_to').value;render()">Filtrer</button></div>
+      </div>
+    </div>
+    ${docHeader('Fiche de trésorerie N°: '+ref, ref, new Date())}
+    <p><b>Période :</b> ${from?fd(from):'début'} → ${to?fd(to):'aujourd\'hui'}</p>
+    <div class="kpi">
+      <div class="card"><span class="lbl">Attachements validés</span><span class="num">${money(attValides)} ${D.params.devise}</span></div>
+      <div class="card"><span class="lbl">Bons de commande</span><span class="num">${money(bcTotal)} ${D.params.devise}</span></div>
+      <div class="card"><span class="lbl">Restant</span><span class="num">${money(restant)} ${D.params.devise}</span></div>
+      <div class="card"><span class="lbl">Seuil BC</span><span class="num">${money(seuil)} ${D.params.devise}</span></div>
+    </div>
+    ${restant >= seuil?`<div class="bc-alert no-print">⚠ <b>Seuil atteint.</b> Restant ${money(restant)} ≥ seuil ${money(seuil)}. Créez un bon de commande.</div>`:''}
+    <h3>Attachements</h3>
+    <div class="tw"><table>
+      <tr><th>Numéro</th><th>Date</th><th>Endroit</th><th>Zone</th><th>Lignes</th><th>Total HT</th><th>Total TTC</th><th>Statut</th><th class="no-print">Actions</th></tr>
+      ${attRows}
+    </table></div>
+    <div class="card no-print" style="margin-top:20px"><h3>Créer un bon de commande</h3><div class="row"><div><label>Numéro (libre)</label><input id="bc_numero" placeholder="Ex. BC-2026-001"></div><div><label>Fournisseur</label><input id="bc_four" placeholder="Nom du fournisseur"></div><div><label>Date</label><input id="bc_date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>Montant (DZD)</label><input id="bc_montant" type="number" step="0.01" min="0" value="${restant>0?restant:0}"></div><div><label>Statut</label><select id="bc_statut">${['en attente','commandé','livré','payé'].map(x=>`<option>${x}</option>`).join('')}</select></div></div><button type="button" onclick="creerBC()">Créer le bon de commande</button></div>
+    <h3 style="margin-top:20px">Bons de commande</h3>
+    <div class="tw"><table>
+      <tr><th>Numéro</th><th>Date</th><th>Fournisseur</th><th>Montant</th><th>Statut</th><th>N° facture</th><th>Date facture</th><th class="no-print">Actions</th></tr>
+      ${bcRows}
+    </table></div>
+    <h3 style="margin-top:20px">Factures</h3>
+    <div class="tw"><table>
+      <tr><th>N° facture</th><th>Date facture</th><th>BC lié</th><th>Fournisseur</th><th>Montant</th><th class="no-print"></th></tr>
+      ${factRows}
+    </table></div>
+    ${docFooter('Fiche de trésorerie', ref)}`;
+}
+function validerAttachement(id){
+  const p=P(); const att = (p.attaches||[]).find(a=>a.id===id);
+  if(!att) return;
+  if(!confirm('Valider l\'attachement '+att.numero+' ?\nTotal TTC : '+money(att.totalTTC)+' '+D.params.devise)) return;
+  att.valide = true;
+  att.dateValidation = new Date().toISOString().slice(0,10);
+  Store.save();
+  alert('Attachement '+att.numero+' validé.');
+  render();
+}
+function modifierAttachement(id){
+  const p=P(); const att = (p.attaches||[]).find(a=>a.id===id);
+  if(!att) return;
+  const newObjet = prompt('Objet de l\'attachement :', att.objet || '');
+  if(newObjet === null) return;
+  const newTech = prompt('Technicien :', att.tech || '');
+  if(newTech === null) return;
+  att.objet = newObjet.trim();
+  att.tech = newTech.trim();
+  Store.save();
+  alert('Attachement '+att.numero+' modifié.');
+  render();
+}
+function validerPaiement(id){
+  const p=P(); const bc = (p.bc||[]).find(b=>b.id===id);
+  if(!bc) return;
+  if(!confirm('Valider le paiement du bon de commande '+bc.numero+' ?')) return;
+  bc.statut = 'payé';
+  bc.datePaiement = new Date().toISOString().slice(0,10);
+  Store.save();
+  alert('Paiement validé pour '+bc.numero+'.');
+  render();
+}
+function validerFacture(id){
+  const p=P(); const bc = (p.bc||[]).find(b=>b.id===id);
+  if(!bc) return;
+  const num = prompt('Numéro de facture :');
+  if(!num || !num.trim()) return alert('Numéro de facture obligatoire.');
+  const date = prompt('Date de facture (AAAA-MM-JJ) :', new Date().toISOString().slice(0,10));
+  if(!date) return;
+  bc.statut = 'facturé';
+  bc.numeroFacture = num.trim();
+  bc.dateFacture = date;
+  Store.save();
+  alert('Bon de commande '+bc.numero+' facturé.');
+  render();
+}
+function creerBC(){
+  const p=P();
+  const numero = $('#bc_numero').value.trim();
+  if(!numero) return alert('Le numéro du bon de commande est obligatoire.');
+  if((p.bc||[]).some(b=>b.numero.toUpperCase()===numero.toUpperCase()))
+    return alert('Ce numéro de bon de commande existe déjà.');
+  const fournisseur = $('#bc_four').value.trim();
+  const date = $('#bc_date').value;
+  const montant = +$('#bc_montant').value||0;
+  const statut = $('#bc_statut').value;
+  p.bc = p.bc || [];
+  p.bc.push({id:uid(),numero,date,fournisseur,montant,statut,
+    numeroFacture:'', dateFacture:'', datePaiement:''});
+  Store.save(); alert('Bon de commande '+numero+' créé.'); render();
+}
+function delBC(id){
+  const p=P(); if(!confirm('Supprimer ce bon de commande ?')) return;
+  p.bc=p.bc.filter(b=>b.id!=id); Store.save(); render();
+}
+
+/* ====== IMMOBILISATION v18 ====== */
+function immobilisation(){
+  const p=P();
+  const from = S.from || '';
+  const to = S.to || '';
+  const selectedEndroit = S.immEndroit || '';
+  const selectedZone = S.immZone || '';
+  const viewMode = S.immView || 'endroit';
+  const ref = 'IMMO' + dateDDMMYYYY();
+  let atts = (p.attaches||[]).filter(x=>inRange(x.date, from, to));
+  if(selectedEndroit) atts = atts.filter(x=>x.endroitId===selectedEndroit);
+  if(selectedZone) atts = atts.filter(x=>x.zoneId===selectedZone);
+  const attHT = atts.reduce((s,x)=>s+(x.totalHT||0),0);
+  const attTTC = atts.reduce((s,x)=>s+(x.totalTTC||0),0);
+  const bcs = (p.bc||[]).filter(x=>inRange(x.date, from, to));
+  const factures = bcs.filter(b=>b.statut==='facturé' && b.numeroFacture);
+  const bcTotal = bcs.reduce((s,b)=>s+(b.montant||0),0);
+  const facturesTotal = factures.reduce((s,b)=>s+(b.montant||0),0);
+  
+  // Suivi coût par endroit basé sur les BONS DE COMMANDE
+  const parEndroitBC = {};
+  bcs.forEach(b=>{
+    const key = b.endroitId || 'inconnu';
+    parEndroitBC[key] = parEndroitBC[key] || {nom:'—', bcMontant:0, nbBC:0};
+    parEndroitBC[key].bcMontant += b.montant||0;
+    parEndroitBC[key].nbBC++;
+  });
+  // Associer les noms d'endroits
+  Object.entries(parEndroitBC).forEach(([id,e])=>{
+    const a = p.a.find(x=>x.id===id);
+    if(a) e.nom = a.name;
+  });
+  
+  // Mauvais luminaires par période
+  const mauvaisLums = [];
+  p.a.forEach(a=>a.z.forEach(z=>z.l.forEach(l=>{
+    const etatMauvais = l.st === 'défectueux' || l.st === 'remplacé' || l.st === 'hors service';
+    if(!etatMauvais) return;
+    // Vérifier si le luminaire a eu un changement d'état dans la période
+    const ints = (l.interventions||[]).filter(i=>inRange(i.date, from, to));
+    if(ints.length > 0 || !from){
+      mauvaisLums.push({...l, endroit:a.name, zone:z.name, interventions:ints});
+    }
+  })));
+  
+  const coutRevient = attTTC + bcTotal;
+  const endroitsOptions = p.a.map(a=>`<option value="${a.id}" ${selectedEndroit===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+  let zonesOptions = '';
+  if(selectedEndroit){
+    const a = p.a.find(x=>x.id===selectedEndroit);
+    if(a) zonesOptions = a.z.map(z=>`<option value="${z.id}" ${selectedZone===z.id?'selected':''}>${esc(z.name)}</option>`).join('');
+  }
+  
+  const attRows = atts.map(x=>`<tr>
+    <td>${esc(x.numero)}</td><td>${fd(x.date)}</td>
+    <td>${esc(x.endroitNom)}</td><td>${esc(x.zoneNom)}</td>
+    <td>${x.lignes?x.lignes.length:0}</td>
+    <td>${money(x.totalHT)}</td><td>${money(x.totalTTC)}</td>
+    <td>${x.valide?'<span class="tg ok">✓</span>':'<span class="tg warn">…</span>'}</td>
+  </tr>`).join('')||'<tr><td colspan="8" class="empty">Aucun attachement.</td></tr>';
+  
+  const bcRows = bcs.map(b=>`<tr>
+    <td>${esc(b.numero)}</td><td>${fd(b.date)}</td>
+    <td>${esc(b.fournisseur||'—')}</td>
+    <td>${money(b.montant)}</td>
+    <td>${esc(b.statut||'—')}</td>
+    <td>${esc(b.numeroFacture||'—')}</td>
+    <td>${fd(b.dateFacture)}</td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">Aucun BC.</td></tr>';
+  
+  const factRows = factures.map(b=>`<tr>
+    <td>${esc(b.numeroFacture)}</td><td>${fd(b.dateFacture)}</td>
+    <td>${esc(b.numero)}</td><td>${esc(b.fournisseur||'—')}</td>
+    <td>${money(b.montant)}</td>
+  </tr>`).join('')||'<tr><td colspan="5" class="empty">Aucune facture.</td></tr>';
+  
+  const suiviEndroitRows = Object.entries(parEndroitBC).map(([id,e])=>`<tr>
+    <td>${esc(e.nom)}</td><td>${e.nbBC}</td><td>${money(e.bcMontant)} ${D.params.devise}</td>
+  </tr>`).join('')||'<tr><td colspan="3" class="empty">Aucun bon de commande.</td></tr>';
+  
+  const mauvaisRows = mauvaisLums.map(l=>`<tr>
+    <td>${esc(l.code)}</td><td>${esc(l.endroit)}</td><td>${esc(l.zone)}</td>
+    <td>${esc(l.type)}</td><td>${esc(l.brand||'—')}</td>
+    <td>${esc(l.st)}</td><td>${l.interventions.length}</td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">Aucun luminaire défectueux sur cette période.</td></tr>';
+  
+  return `<div class="no-print bar">
+    <button type="button" onclick="printPDF('immobilisation-${ref}.pdf')">👁 Aperçu / Imprimer</button>
+    <button type="button" class="s" onclick="back()">Retour</button>
+  </div>
+  <div class="period-box no-print">
+    <h4>Période et filtres</h4>
+    <div class="row">
+      <div><label>Du</label><input id="im_from" type="date" value="${from}"></div>
+      <div><label>Au</label><input id="im_to" type="date" value="${to}"></div>
+      <div><label>Endroit</label><select id="im_endroit" onchange="onImEndroitChange()"><option value="">— Tous —</option>${endroitsOptions}</select></div>
+      <div><label>Zone</label><select id="im_zone"><option value="">— Toutes —</option>${zonesOptions}</select></div>
+      <div style="align-self:end"><button type="button" onclick="applyImFiltres()">Filtrer</button></div>
+    </div>
+  </div>
+  ${docHeader('Fiche immobilisation N°: '+ref, ref, new Date())}
+  <p><b>Période :</b> ${from?fd(from):'début'} → ${to?fd(to):'aujourd\'hui'}</p>
+  <div class="kpi">
+    <div class="card"><span class="lbl">Attachements</span><span class="num">${atts.length}</span></div>
+    <div class="card"><span class="lbl">BC</span><span class="num">${bcs.length}</span></div>
+    <div class="card"><span class="lbl">Factures</span><span class="num">${factures.length}</span></div>
+    <div class="card"><span class="lbl">Coût de revient</span><span class="num">${money(coutRevient)} ${D.params.devise}</span></div>
+  </div>
+  <div class="kpi">
+    <div class="card"><span class="lbl">HT attachements</span><span class="num">${money(attHT)}</span></div>
+    <div class="card"><span class="lbl">TTC attachements</span><span class="num">${money(attTTC)}</span></div>
+    <div class="card"><span class="lbl">Total BC</span><span class="num">${money(bcTotal)}</span></div>
+    <div class="card"><span class="lbl">Total factures</span><span class="num">${money(facturesTotal)}</span></div>
+  </div>
+  
+  <h3>Attachements</h3>
+  <div class="tw"><table>
+    <tr><th>Numéro</th><th>Date</th><th>Endroit</th><th>Zone</th><th>Lignes</th><th>HT</th><th>TTC</th><th>Statut</th></tr>
+    ${attRows}
+  </table></div>
+  
+  <h3>Suivi coût par endroit (montant bons de commande)</h3>
+  <div class="tw"><table>
+    <tr><th>Endroit</th><th>Nb BC</th><th>Montant BC</th></tr>
+    ${suiviEndroitRows}
+  </table></div>
+  
+  <h3>Bons de commande</h3>
+  <div class="tw"><table>
+    <tr><th>Numéro</th><th>Date</th><th>Fournisseur</th><th>Montant</th><th>Statut</th><th>N° facture</th><th>Date facture</th></tr>
+    ${bcRows}
+  </table></div>
+  
+  <h3>Factures</h3>
+  <div class="tw"><table>
+    <tr><th>N° facture</th><th>Date</th><th>BC lié</th><th>Fournisseur</th><th>Montant</th></tr>
+    ${factRows}
+  </table></div>
+  
+  <h3>⚠ Mauvais luminaires sur la période</h3>
+  <div class="tw"><table>
+    <tr><th>Code</th><th>Endroit</th><th>Zone</th><th>Type</th><th>Marque</th><th>État</th><th>Interventions</th></tr>
+    ${mauvaisRows}
+  </table></div>
+  
+  ${docFooter('Fiche immobilisation', ref)}`;
+}
+function onImEndroitChange(){
+  const endId = document.getElementById('im_endroit').value;
+  const p = P();
+  const zSel = document.getElementById('im_zone');
+  if(!endId){ zSel.innerHTML = '<option value="">— Toutes —</option>'; return; }
+  const a = p.a.find(x=>x.id===endId);
+  if(!a){ zSel.innerHTML = '<option value="">— Toutes —</option>'; return; }
+  zSel.innerHTML = '<option value="">— Toutes —</option>' + a.z.map(z=>`<option value="${z.id}">${esc(z.name)}</option>`).join('');
+}
+function applyImFiltres(){
+  S.from = document.getElementById('im_from').value;
+  S.to = document.getElementById('im_to').value;
+  S.immEndroit = document.getElementById('im_endroit').value;
+  S.immZone = document.getElementById('im_zone').value;
+  render();
+}
+
+/* ====== PROFILS ====== */
+function profilsPage(){
+  if(isIntervenant()) return '<div class="limited-notice">⚠ Mode intervenant : accès refusé.</div>';
+  const rows = (D.profils||[]).map(p=>`<tr>
+    <td>${p.photo?`<img src="${p.photo}" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<div style="width:40px;height:40px;border-radius:50%;background:#eee;display:grid;place-items:center">👤</div>'}</td>
+    <td><b>${esc((p.prenom||'')+' '+(p.nom||''))}</b></td>
+    <td>${esc(p.role)}</td>
+    <td>${esc(p.fonction||'—')}</td>
+    <td>${esc(p.mobile||p.tel||'—')}</td>
+    <td>${esc(p.email||'—')}</td>
+    <td class="no-print">
+      <button type="button" class="s sm" onclick="selectProfil('${p.id}')">${AuthData.connecte===p.id?'✓ Actif':'Activer'}</button>
+      <button type="button" class="s sm" onclick="go({v:'profil',pid:'${p.id}'})">Modifier</button>
+      ${(D.profils.length>1&&AuthData.connecte!==p.id)?`<button type="button" class="danger sm" onclick="delProfil('${p.id}')">✕</button>`:''}
+    </td>
+  </tr>`).join('')||'<tr><td colspan="7" class="empty">Aucun profil.</td></tr>';
+  return `<h2>Profils</h2>
+    <div class="help">Chaque profil a un nom, prénom, numéro mobile et rôle.</div>
+    <div class="card"><h3>Ajouter un profil</h3>
+      <button type="button" onclick="go({v:'newprofil'})">+ Nouveau profil</button>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Profils existants</h3>
+      <div class="tw"><table>
+        <tr><th>Photo</th><th>Nom</th><th>Rôle</th><th>Fonction</th><th>Mobile</th><th>Email</th><th class="no-print">Actions</th></tr>
+        ${rows}
+      </table></div>
+    </div>`;
+}
+function profilPage(){
+  if(isIntervenant()) return '<div class="limited-notice">⚠ Mode intervenant : accès refusé.</div>';
+  const p = D.profils.find(x=>x.id===S.pid);
+  if(!p) return '<p>Profil introuvable.</p>';
+  return `<h2>Modifier le profil</h2>
+    <div class="card">
+      <div class="profil-card">
+        <div>${p.photo?`<img class="photo" src="${p.photo}" alt="">`:'<div class="photo-placeholder">👤</div>'}</div>
+        <div class="infos">
+          <h3>${esc((p.prenom||'')+' '+(p.nom||''))}</h3>
+          <p>${esc(p.mobile||p.tel||'')} · ${esc(p.role)} · ${esc(p.fonction||'—')}</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div><label>Prénom</label><input id="pf_prenom" value="${esc(p.prenom)}"></div>
+        <div><label>Nom</label><input id="pf_nom" value="${esc(p.nom)}"></div>
+        <div><label>Numéro mobile</label><input id="pf_mobile" value="${esc(p.mobile||'')}"></div>
+        <div><label>Rôle</label><select id="pf_role"><option value="administrateur" ${p.role==='administrateur'?'selected':''}>Administrateur</option><option value="intervenant" ${p.role==='intervenant'?'selected':''}>Intervenant</option></select></div>
+        <div><label>Fonction</label><input id="pf_fonction" value="${esc(p.fonction||'')}"></div>
+        <div><label>Email</label><input id="pf_email" value="${esc(p.email||'')}"></div>
+      </div>
+      <div class="bar">
+        <button type="button" class="s" onclick="document.getElementById('photo-input').click()">Changer la photo</button>
+        ${p.photo?'<button type="button" class="danger" onclick="removePhoto()">Supprimer la photo</button>':''}
+      </div>
+      <button type="button" onclick="saveProfil('${p.id}')">Enregistrer</button>
+      <button type="button" class="s" onclick="go({v:'profils'})">Retour</button>
+    </div>`;
+}
+function newProfilForm(){
+  if(isIntervenant()) return '<div class="limited-notice">⚠ Mode intervenant : accès refusé.</div>';
+  return `<h2>Nouveau profil</h2>
+    <div class="card">
+      <div class="row">
+        <div><label>Prénom</label><input id="pf_prenom"></div>
+        <div><label>Nom</label><input id="pf_nom"></div>
+        <div><label>Numéro mobile</label><input id="pf_mobile" placeholder="Ex. 0555123456"></div>
+        <div><label>Rôle</label><select id="pf_role"><option value="administrateur">Administrateur</option><option value="intervenant">Intervenant</option></select></div>
+        <div><label>Fonction</label><input id="pf_fonction"></div>
+        <div><label>Email</label><input id="pf_email"></div>
+      </div>
+      <button type="button" onclick="saveProfil()">Créer le profil</button>
+      <button type="button" class="s" onclick="go({v:'profils'})">Retour</button>
+    </div>`;
+}
+function saveProfil(id){
+  const v=i=>$('#'+i).value.trim();
+  const prenom = v('pf_prenom'), nom = v('pf_nom'), mobile = v('pf_mobile');
+  if(!prenom || !nom) return alert('Prénom et nom obligatoires');
+  if(!mobile) return alert('Numéro mobile obligatoire');
+  const o = { prenom, nom, mobile, role: v('pf_role'), fonction: v('pf_fonction'), email: v('pf_email'), tel: mobile };
+  if(id){
+    const p = D.profils.find(x=>x.id===id);
+    Object.assign(p, o);
+    const ap = AuthData.profils.find(x=>x.id===id);
+    if(ap) Object.assign(ap, o);
+  } else {
+    const p = {id:uid(), photo:'', ...o};
+    D.profils.push(p);
+    AuthData.profils.push(p);
+    if(!D.profilActif) D.profilActif = p.id;
+  }
+  Auth.save();
+  Store.save();
+  alert('Profil enregistré');
+  go({v:'profils'});
+}
+function selectProfil(id){
+  const p = AuthData.profils.find(x=>x.id===id);
+  if(!p) return;
+  AuthData.connecte = id;
+  Auth.save();
+  D.profilActif = id;
+  Store.save();
+  alert('Profil actif : '+p.prenom+' '+p.nom);
+  render();
+}
+function delProfil(id){
+  if(D.profils.length<=1) return alert('Impossible de supprimer le dernier profil');
+  if(AuthData.connecte===id) return alert('Impossible de supprimer le profil connecté');
+  if(!confirm('Supprimer ce profil ?')) return;
+  D.profils = D.profils.filter(x=>x.id!==id);
+  AuthData.profils = AuthData.profils.filter(x=>x.id!==id);
+  Auth.save();
+  Store.save();
+  render();
+}
+function handlePhotoUpload(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    const dataUrl = e.target.result;
+    if(S.v==='profil'){
+      const p = D.profils.find(x=>x.id===S.pid);
+      if(p){ p.photo = dataUrl; Store.save(); render(); }
+      const ap = AuthData.profils.find(x=>x.id===S.pid);
+      if(ap){ ap.photo = dataUrl; Auth.save(); }
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function removePhoto(){
+  if(S.v==='profil'){
+    const p = D.profils.find(x=>x.id===S.pid);
+    if(p){ p.photo = ''; Store.save(); render(); }
+    const ap = AuthData.profils.find(x=>x.id===S.pid);
+    if(ap){ ap.photo = ''; Auth.save(); }
+  }
+}
+
+/* ====== RAPPORTS ====== */
+function rapports(){
+  return `<h2>Rapports</h2>
+  <div class="tabs no-print">
+    <button type="button" class="on" onclick="go({v:'rapportFin'})">Trésorerie & financement</button>
+    <button type="button" onclick="go({v:'rapportTech'})">Technique & garanties</button>
+  </div>
+  <div class="card">
+    <h3>Rapport de trésorerie & financement</h3>
+    <p>État complet : attachements, bons de commande, graphique de financement, coût des luminaires vs garantie, meilleurs/mauvais appareils.</p>
+    <button type="button" class="no-print" onclick="go({v:'rapportFin'})">Ouvrir le rapport</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Rapport technique & garanties</h3>
+    <p>Liste des luminaires, garanties, éclairement par zone.</p>
+    <button type="button" class="no-print" onclick="go({v:'rapportTech'})">Ouvrir le rapport</button>
+  </div>`;
+}
+function rapportFin(){
+  const p=P();
+  const from = S.from || '';
+  const to = S.to || '';
+  const atts = (p.attaches||[]).filter(x=>inRange(x.date, from, to));
+  const bcTotal = (p.bc||[]).reduce((s,b)=>s+(b.montant||0),0);
+  const attHT = atts.reduce((s,x)=>s+(x.totalHT||0),0);
+  const attTTC = atts.reduce((s,x)=>s+(x.totalTTC||0),0);
+  const lumStats = {};
+  const allLums = [];
+  p.a.forEach(a=>a.z.forEach(z=>z.l.forEach(l=>{ allLums.push({...l, endroit:a.name, zone:z.name}); })));
+  allLums.forEach(l=>{
+    lumStats[l.type] = lumStats[l.type] || {nb:0,prixTotal:0,remplace:0,garantieActive:0};
+    lumStats[l.type].nb++;
+    lumStats[l.type].prixTotal += D.params.prixAppareils[l.type]||0;
+    if(l.st==='remplacé') lumStats[l.type].remplace++;
+    if(wSt(l)==='active') lumStats[l.type].garantieActive++;
+  });
+  const meilleurs = Object.entries(lumStats).sort((a,b)=>b[1].garantieActive-a[1].garantieActive).slice(0,3);
+  const mauvais = Object.entries(lumStats).sort((a,b)=>b[1].remplace-a[1].remplace).slice(0,3);
+  let budgetPrevu = 0;
+  allLums.forEach(l=>{ if(wSt(l)!=='active') budgetPrevu += D.params.coutRemplacement[l.type]||0; });
+  const ref = 'RAPPORT-FIN-'+dateDDMMYYYY();
+  return `<div class="no-print bar">
+    <button type="button" onclick="printPDF('rapport-financier-${dateDDMMYYYY()}.pdf')">👁 Aperçu / Imprimer</button>
+    <button type="button" class="s" onclick="back()">Retour</button></div>
+    <div class="period-box no-print">
+      <h4>Période</h4>
+      <div class="row">
+        <div><label>Du</label><input id="rf_from" type="date" value="${from}"></div>
+        <div><label>Au</label><input id="rf_to" type="date" value="${to}"></div>
+        <div style="align-self:end"><button type="button" onclick="S.from=document.getElementById('rf_from').value;S.to=document.getElementById('rf_to').value;render()">Filtrer</button></div>
+      </div>
+    </div>
+    ${docHeader('Rapport de trésorerie & financement', ref, new Date())}
+    <div class="kpi">
+      <div class="card"><span class="lbl">Attachements</span><span class="num">${atts.length}</span></div>
+      <div class="card"><span class="lbl">Total HT</span><span class="num">${money(attHT)} ${D.params.devise}</span></div>
+      <div class="card"><span class="lbl">Total TTC</span><span class="num">${money(attTTC)} ${D.params.devise}</span></div>
+      <div class="card"><span class="lbl">Bons de commande</span><span class="num">${money(bcTotal)} ${D.params.devise}</span></div>
+    </div>
+    <h3>Coût des luminaires vs garantie</h3>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Nb</th><th>Prix total</th><th>Garantie active</th><th>Remplacés</th></tr>
+      ${Object.entries(lumStats).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.nb}</td><td>${money(v.prixTotal)}</td><td>${v.garantieActive}</td><td>${v.remplace}</td></tr>`).join('')}
+    </table></div>
+    <div class="best-worst">
+      <div class="card"><h3>🏆 Meilleurs appareils</h3>
+        <ul>${meilleurs.map(([k,v])=>`<li><b>${esc(k)}</b> — ${v.garantieActive} garantie(s) active(s) / ${v.nb}</li>`).join('')||'<li>Aucun</li>'}</ul>
+      </div>
+      <div class="card worst"><h3>⚠ À remplacer en priorité</h3>
+        <ul>${mauvais.map(([k,v])=>`<li><b>${esc(k)}</b> — ${v.remplace} remplacement(s) / ${v.nb}</li>`).join('')||'<li>Aucun</li>'}</ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Budget prévisionnel</h3>
+      <p>Basé sur les luminaires dont la garantie n'est plus active :</p>
+      <p style="font-size:24px;font-weight:700">${money(budgetPrevu)} ${D.params.devise}</p>
+    </div>
+    ${docFooter('Rapport de trésorerie & financement', ref)}`;
+}
+function rapportTech(){
+  const p=P();
+  const allLums = [];
+  p.a.forEach(a=>a.z.forEach(z=>z.l.forEach(l=>{ allLums.push({...l, endroit:a.name, zone:z.name}); })));
+  const rows = allLums.map(l=>`<tr>
+    <td>${esc(l.code)}</td><td>${esc(l.endroit)}</td><td>${esc(l.zone)}</td>
+    <td>${esc(l.type)}</td><td>${esc(l.brand||'—')}</td>
+    <td>${fd(l.inst)}</td><td>${fd(wEnd(l))}</td>
+    <td>${wSt(l)}</td><td>${esc(l.st)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aucun luminaire.</td></tr>';
+  return `<div class="no-print bar">
+    <button type="button" onclick="printPDF('rapport-technique-${dateDDMMYYYY()}.pdf')">👁 Aperçu / Imprimer</button>
+    <button type="button" class="s" onclick="back()">Retour</button></div>
+    ${docHeader('Rapport technique & garanties', 'RAPPORT-TECH-'+dateDDMMYYYY(), new Date())}
+    <div class="tw"><table>
+      <tr><th>Code</th><th>Endroit</th><th>Zone</th><th>Type</th><th>Marque</th><th>Installé</th><th>Fin garantie</th><th>Garantie</th><th>État</th></tr>
+      ${rows}
+    </table></div>
+    ${docFooter('Rapport technique & garanties', 'RAPPORT-TECH-'+dateDDMMYYYY())}`;
+}
+
+/* ====== IMPORT / EXPORT ====== */
+function exportJSON(){ const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+  a.download='prolux-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); }
+function importJSON(f){ if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const data=JSON.parse(r.result);
+      if(!data||typeof data!=='object'||!Array.isArray(data.p)) throw new Error('format');
+      if(!confirm('Remplacer toutes les données ?')) return;
+      D=data; mig(); Store.save(); go({});
+    }catch(e){ alert('Fichier invalide'); } };
+  r.readAsText(f); $('#f').value=''; }
+
+/* ====== INTERVENTION MANUELLE ====== */
+function formInterv(){
+  const z=Z(); if(!z) return '<p>Erreur.</p>';
+  const lum=z.l.find(x=>x.id==S.lid); if(!lum) return '<p>Introuvable.</p>';
+  const prof = profilActif();
+  return `<h2>Nouvelle intervention – ${esc(lum.code)}</h2><div class="card"><div class="row">
+    <div><label>Date</label><input id="i1" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div><label>Type</label><select id="i2">${Object.keys(NATURES).map(x=>`<option value="${x}">${NATURES[x]}</option>`).join('')}</select></div>
+    <div><label>Technicien</label><input id="i3" value="${prof?((prof.prenom||'')+' '+(prof.nom||'')).trim():''}"></div>
+    <div><label>Durée (h)</label><input id="i4" type="number" step="0.1" min="0"></div>
+  </div><label>Description</label><textarea id="i5" rows="3"></textarea>
+  <div class="row"><div><label>Coût HT (DZD)</label><input id="i6" type="number" step="0.01" min="0" value="0"></div>
+    <div><label>TVA (%)</label><input id="i7" type="number" step="0.1" min="0" value="${D.params.tva}"></div></div>
+  <div class="bar"><button type="button" onclick="saveInterv()">Enregistrer</button>
+  <button type="button" class="s" onclick="back()">Annuler</button></div></div>`;
+}
+function saveInterv(){
+  const z=Z(); const lum=z.l.find(x=>x.id==S.lid); if(!lum) return;
+  const v=i=>$('#'+i).value.trim(); const ht=+v('i6')||0,tva=+v('i7')||D.params.tva;
+  lum.interventions=lum.interventions||[];
+  lum.interventions.push({id:uid(),date:v('i1'),type:v('i2'),tech:v('i3'),duree:+v('i4')||0,
+    desc:v('i5'),coutHT:ht,tva,coutTTC:ht*(1+tva/100)});
+  Store.save(); go({p:S.p,a:S.a,z:S.z});
+}
+
+/* ====== SERVICE WORKER ====== */
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+/* ====== INIT ====== */
+mig();
+setTheme(localStorage.getItem(THEME_KEY)||'dark');
+renderAuth();
+</script></body></html>
