@@ -1,0 +1,26 @@
+
+2. Télécharger :
+- https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
+- https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
+
+3. Ouvrir `index.html`
+4. Pour PWA : `python3 -m http.server 8080`
+
+## Paramètres impression
+
+Accueil → 🖨 **Paramètres impression** :
+- Taille police (8/9/10/11px)
+- Orientation (portrait/paysage)
+- Noir et blanc
+- En-tête / Signatures / Footer / Graphiques / Totaux
+- Compacter les tableaux
+- Marge (5-25mm, 10mm par défaut)
+
+## Aperçu avant impression
+
+Tous les boutons "👁 Aperçu / Imprimer" ouvrent un aperçu A4 qui reflète **exactement** l'impression :
+- Marges respectées
+- Pas de boutons
+- N&B si activé
+- Taille de police appliquée
+- Nombre de pages calculé
